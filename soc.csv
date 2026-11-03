@@ -302,7 +302,7 @@ SOC_SHA_GDMA			y		y	y	y	y	y	y	y	y	y
 SOC_EFUSE_DIS_USB_JTAG			y		y	y	y	y	y	y	y	y	y	y	
 SOC_EFUSE_SOFT_DIS_JTAG		y	y		y	y	y	n	y	y	y	y	y	y	
 SOC_EFUSE_DIS_ICACHE		y	y		y	y	y	y	y	y	n			y	
-SOC_EFUSE_BLOCK9_KEY_PURPOSE_QUIRK			y		y		y		y		y				
+SOC_EFUSE_BLOCK9_KEY_PURPOSE_QUIRK			y		y		y		y						
 SOC_SECURE_BOOT_V2_RSA		y	y		y	y	y	n	y	y	n	y	y	y	
 SOC_EFUSE_REVOKE_BOOT_KEY_DIGESTS		y	y		y	y	y	y	y	y	y	y	y	y	
 SOC_SUPPORT_SECURE_BOOT_REVOKE_KEY		y	y		y	y	y	y	y	y	y	y	y	y	
@@ -336,8 +336,8 @@ SOC_LP_PERIPHERALS_SUPPORTED						y	y					y	y
 SOC_LP_I2C_SUPPORTED						y	y					y	y		
 SOC_ULP_LP_UART_SUPPORTED						y	y					y	y		
 SOC_ECDSA_SUPPORTED						y		y	y	y	y	y	y		
-SOC_KEY_MANAGER_SUPPORTED						n						n	n		
-SOC_HUK_SUPPORTED						y						y	y		
+SOC_KEY_MANAGER_SUPPORTED						n					n	n	n		
+SOC_HUK_SUPPORTED						y					y	y	y		
 SOC_MODEM_CLOCK_SUPPORTED						y	y	y	y	y	y		y		
 SOC_CLOCK_TREE_MANAGEMENT_SUPPORTED						y									
 SOC_BITSCRAMBLER_SUPPORTED						y						y	y		
@@ -409,6 +409,7 @@ SOC_SHA_SUPPORT_SHA512_T		y	y			y					y	y	y
 SOC_SHA_SUPPORT_SM3						y					y		y		
 SOC_ECC_CONSTANT_TIME_POINT_MUL						y		y	y	y	y	y	y		
 SOC_ECC_SUPPORT_CURVE_P384						y					y	y	y		
+SOC_ECC_SUPPORT_CURVE_SM2						y					y		y		
 SOC_ECDSA_SUPPORT_EXPORT_PUBKEY						y		y		y	y	y	y		
 SOC_ECDSA_SUPPORT_DETERMINISTIC_MODE						y		y	y	y	y	y	y		
 SOC_ECDSA_USES_MPI						y			y			y			
@@ -434,13 +435,13 @@ SOC_EFUSE_DIS_DOWNLOAD_MSPI						y	y	y	y	y	y	y	y
 SOC_EFUSE_ECDSA_KEY						y		y	y	y	y	y	y		
 SOC_EFUSE_ECDSA_KEY_P192						y					y	y	y		
 SOC_EFUSE_ECDSA_KEY_P384						y					y	y	y		
-SOC_HUK_MEM_NEEDS_RECHARGE						y									
-SOC_KEY_MANAGER_SUPPORT_KEY_DEPLOYMENT						y						y	y		
-SOC_KEY_MANAGER_ECDSA_KEY_DEPLOY						y						y	y		
-SOC_KEY_MANAGER_FE_KEY_DEPLOY						y						y	y		
-SOC_KEY_MANAGER_FE_KEY_DEPLOY_XTS_AES_128						y						y	y		
-SOC_KEY_MANAGER_FE_KEY_DEPLOY_XTS_AES_256						y						y	y		
-SOC_KEY_MANAGER_HMAC_KEY_DEPLOY						y						y	y		
+SOC_HUK_MEM_NEEDS_RECHARGE						y					y		y		
+SOC_KEY_MANAGER_SUPPORT_KEY_DEPLOYMENT						y					y	y	y		
+SOC_KEY_MANAGER_ECDSA_KEY_DEPLOY						y					y	y	y		
+SOC_KEY_MANAGER_FE_KEY_DEPLOY						y					y	y	y		
+SOC_KEY_MANAGER_FE_KEY_DEPLOY_XTS_AES_128						y					y	y	y		
+SOC_KEY_MANAGER_FE_KEY_DEPLOY_XTS_AES_256						y					y	y	y		
+SOC_KEY_MANAGER_HMAC_KEY_DEPLOY						y					y	y	y		
 SOC_KEY_MANAGER_DS_KEY_DEPLOY						y						y	y		
 SOC_EFUSE_SECURE_BOOT_P384_WR_DIS						y					y				
 SOC_FLASH_ENCRYPTION_XTS_AES_256		y	y			y					y	y	y	y	
@@ -546,13 +547,11 @@ SOC_PM_SUPPORT_PMU_RETENTION_CLK_ICG										y	y		y
 SOC_USB_OTG_SUPPORTED		y	y								y	y	y		
 SOC_CPU_LOCKUP_DEBUG_SUPPORTED											y		y		
 SOC_ANA_CMPR_SUPPORT_ETM_SCAN											y		y		
-SOC_CPU_HAS_FPU_EXT_ILL_BUG											n	y	y		
 SOC_CPU_HAS_DSP											y				
 SOC_CPU_COPROC_NUM											2	3	3		
 SOC_CPU_HAS_ZB_EXTENSIONS											y				
 SOC_MODEM_SUPPORT_ETM											y		y		
 SOC_I2S_SUPPORTS_TX_FIFO_SYNC											y		y		
-SOC_EFUSE_XTS_AES_KEY_256		y	y								y	y	y		
 SOC_PM_FPU_RETENTION_BY_SW											y	y	y		
 SOC_PM_RETENTION_MODULE_NUM											64				
 SOC_PM_BBPLL_PD_IN_MODEM_STATE											y				
@@ -596,9 +595,11 @@ SOC_SIMD_INSTRUCTION_SUPPORTED			y									y	y
 SOC_I3C_MASTER_SUPPORTED												y			
 SOC_AES_SUPPORT_GCM		y										y	y		
 SOC_CACHE_INTERNAL_MEM_VIA_L1CACHE												y			
+SOC_CPU_HAS_FPU_EXT_ILL_BUG												y			
 SOC_CPU_HAS_HWLOOP												y	y		
 SOC_CPU_HAS_HWLOOP_STATE_BUG												y			
 SOC_CPU_HAS_PIE												y	y		
+SOC_CPU_PMP_EXTENDED_REGIONS												y			
 SOC_SIMD_PREFERRED_DATA_ALIGNMENT			16									16	16		
 SOC_GDMA_SUPPORT_CRC												y			
 SOC_LP_IO_HAS_INDEPENDENT_WAKEUP_SOURCE												y	y		
@@ -662,6 +663,7 @@ SOC_MEMSPI_TIMING_TUNING_BY_DQS												y	y
 SOC_MEMSPI_TIMING_TUNING_BY_FLASH_DELAY												y	y		
 SOC_MSPI_HAS_INDEPENT_IOMUX												y			
 SOC_PSRAM_MEMSPI_IS_INDEPENDENT												y	y		
+SOC_EFUSE_XTS_AES_KEY_256		y	y									y	y		
 SOC_LP_I2S_SUPPORT_VAD												y			
 SOC_PM_EXT1_WAKEUP_BY_PMU												y	y		
 SOC_PM_SUPPORT_LP_UART_WAKEUP												y			
@@ -723,6 +725,7 @@ SOC_RISCV_SV32_SUPPORTED													y
 SOC_SDMMC_IO_UHS_POWER_EXTERNAL													y		
 SOC_PSRAM_HAS_DEDICATED_LDO													y		
 SOC_ECDSA_SUPPORT_SOFTWARE_KEY													y		
+SOC_EFUSE_DIS_SM_CRYPT													y		
 SOC_MODEM_APB_CLOCK_IS_INDEPENDENT													y		
 SOC_MODEM_CLOCK_SOC_PLL_SOURCE_CG_SUPPORTED													y		
 SOC_MODEM_CLOCK_WIFI_BB_80X1_AS_APB													y		
