@@ -54,8 +54,9 @@ function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
       <span class="tag tag-UART0">UART0</span> download / console
       <span class="tag tag-INPUT-ONLY">INPUT-ONLY</span>
       <span class="tag tag-ADC">ADC</span>
-      &nbsp; Strapping confidence: high = datasheet / <span class="conf-medium">medium</span> = pre-release datasheet / <span class="conf-low">low</span> = no datasheet (esptool docs only)
+      &nbsp; Strapping confidence: high = datasheet / <span class="conf-medium">medium</span> = pre-release datasheet / <span class="conf-low">low</span> = datasheet unverified (esptool docs only)
     </p>
+    <p>ESP32 GPIO16/17 availability depends on the chip/module variant. See <a href="#esp32-psram">ESP32 modules with PSRAM</a> for exceptions to the SPI0/1 warnings.</p>
 
     <table id="pins" class="tablesorter">
       <thead><tr>
@@ -103,6 +104,30 @@ foreach($data as $chip => $info){
 ?>
       </tbody>
     </table>
+
+    <h2 id="esp32-psram">ESP32 modules with PSRAM (datasheet notes)</h2>
+    <p>
+      ESP32-WROOM-32E and ESP32-WROOM-32UE variants ending in N4R2, N8R2, or N16R2 contain
+      2 MB of PSRAM inside the ESP32 chip package, with 4, 8, or 16 MB of flash respectively.
+      GPIO16 is connected to PSRAM CE# and cannot be used for other functions; GPIO17 remains available.
+      These are module variants of <code>esp32</code>, so they share its strapping pin configuration.
+      Source: <a href="https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf">ESP32-WROOM-32E/32UE Datasheet v2.1</a>,
+      Tables 1/2 and Table 3 note 3 (pages 3 and 12).
+    </p>
+    <p>
+      The module datasheet names ESP32-D0WDR2-V3; the
+      <a href="https://documentation.espressif.com/esp32_datasheet_en.pdf">ESP32 Datasheet v5.3</a>
+      lists its replacement ESP32-D0WDRH2-V3 (Table 1-1).
+      In-package PSRAM uses SD_CLK and GPIO16 (Table 2-5).
+      Off-package PSRAM can instead use GPIO17 for its clock (Table 2-6), so GPIO17 availability
+      must be checked for the specific module. The R2 in-package PSRAM requires 3.3 V VDD_SDIO;
+      keep GPIO12 low at reset unless the voltage is overridden by eFuse (Section 3.2).
+    </p>
+    <p>
+      ESP32-U4WDH (4 MB in-package flash) is a different case: its flash uses both GPIO16 (CS#) and
+      GPIO17 (IO1/DO), together with SD_DATA_0, SD_DATA_1, SD_CMD, and SD_CLK (Table 2-5),
+      so neither GPIO16 nor GPIO17 is available on that chip.
+    </p>
 
     <h2>Notes (from ESP-IDF docs)</h2>
 <?php

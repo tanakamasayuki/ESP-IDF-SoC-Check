@@ -385,8 +385,8 @@ esp32p4	33
 esp32p4	34	STRAP					JTAG signal source	floating	medium	2026-11-22
 esp32p4	35	STRAP					Boot mode	pull-up	medium	2026-11-22
 esp32p4	36	STRAP					Boot mode / ROM log	floating	medium	2026-11-22
-esp32p4	37	STRAP UART0				U0TXD	Boot mode (SPI download; see TRM)	floating	medium	2026-11-22
-esp32p4	38	STRAP UART0				U0RXD	Boot mode (SPI download; see TRM)	floating	medium	2026-11-22
+esp32p4	37	STRAP UART0				U0TXD	Boot mode (details in TRM)	floating	medium	2026-11-22
+esp32p4	38	STRAP UART0				U0RXD	Boot mode (details in TRM)	floating	medium	2026-11-22
 esp32p4	39									
 esp32p4	40									
 esp32p4	41									
