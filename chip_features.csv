@@ -1,0 +1,143 @@
+chip	feature	condition
+esp32	BT	disable_bt=0
+esp32	Coding Scheme None	coding_scheme=0
+esp32	Dual Core + LP Core	disable_app_cpu=0
+esp32	Wi-Fi	
+esp32	Coding Scheme 3/4	coding_scheme=1
+esp32	Coding Scheme Repeat (UNSUPPORTED)	coding_scheme=2
+esp32	Coding Scheme None (may contain encoding data)	coding_scheme=3
+esp32	Vref calibration in eFuse	adc_vref!=0
+esp32	BLK3 partially reserved	blk3_part_reserve=1
+esp32	240MHz	chip_cpu_freq_rated=1; chip_cpu_freq_low=0
+esp32	160MHz	chip_cpu_freq_rated=1; chip_cpu_freq_low=1
+esp32	Single Core + LP Core	disable_app_cpu=1
+esp32	Embedded Flash	pkg_version=2,4,5,6
+esp32	Embedded PSRAM	pkg_version=6
+esp32s2	240MHz	
+esp32s2	No Embedded Flash	flash_cap=0
+esp32s2	No Embedded PSRAM	psram_cap=0
+esp32s2	No calibration in BLK2 of efuse	block2_version=0
+esp32s2	Single Core	
+esp32s2	Wi-Fi	
+esp32s2	ADC and temperature sensor calibration in BLK2 of eFuse V1	block2_version=1
+esp32s2	ADC and temperature sensor calibration in BLK2 of eFuse V2	block2_version=2
+esp32s2	Embedded PSRAM 2MB	psram_cap=1
+esp32s2	Embedded PSRAM 4MB	psram_cap=2
+esp32s2	Embedded Flash 2MB	flash_cap=1
+esp32s2	Embedded Flash 4MB	flash_cap=2
+esp32s3	240MHz	
+esp32s3	BT 5 (LE)	
+esp32s3	Dual Core + LP Core	
+esp32s3	Wi-Fi	
+esp32s3	Embedded PSRAM 8MB	psram_cap=1
+esp32s3	PSRAM vendor AP_3v3	psram_cap!=0; psram_vendor=1 (AP_3v3)
+esp32s3	PSRAM vendor AP_1v8	psram_cap!=0; psram_vendor=2 (AP_1v8)
+esp32s3	Embedded PSRAM 2MB	psram_cap=2
+esp32s3	Embedded PSRAM 16MB	psram_cap=3
+esp32s3	Embedded PSRAM 4MB	psram_cap=4
+esp32s3	Embedded Flash 8MB	flash_cap=1
+esp32s3	Flash vendor XMC	flash_cap!=0; flash_vendor=1 (XMC)
+esp32s3	Flash vendor GD	flash_cap!=0; flash_vendor=2 (GD)
+esp32s3	Flash vendor FM	flash_cap!=0; flash_vendor=3 (FM)
+esp32s3	Flash vendor TT	flash_cap!=0; flash_vendor=4 (TT)
+esp32s3	Flash vendor BY	flash_cap!=0; flash_vendor=5 (BY)
+esp32s3	Embedded Flash 4MB	flash_cap=2
+esp32c2	120MHz	
+esp32c2	BT 5 (LE)	
+esp32c2	Single Core	
+esp32c2	Wi-Fi	
+esp32c2	Embedded Flash 4MB	flash_cap=1
+esp32c2	Flash vendor XMC	flash_cap!=0; flash_vendor=1 (XMC)
+esp32c2	Flash vendor GD	flash_cap!=0; flash_vendor=2 (GD)
+esp32c2	Flash vendor FM	flash_cap!=0; flash_vendor=3 (FM)
+esp32c2	Flash vendor TT	flash_cap!=0; flash_vendor=4 (TT)
+esp32c2	Flash vendor ZBIT	flash_cap!=0; flash_vendor=5 (ZBIT)
+esp32c2	Embedded Flash 2MB	flash_cap=2
+esp32c2	Embedded Flash 1MB	flash_cap=3
+esp32c3	160MHz	
+esp32c3	BT 5 (LE)	
+esp32c3	Single Core	
+esp32c3	Wi-Fi	
+esp32c3	Embedded Flash 4MB	flash_cap=1
+esp32c3	Flash vendor XMC	flash_cap!=0; flash_vendor=1 (XMC)
+esp32c3	Flash vendor GD	flash_cap!=0; flash_vendor=2 (GD)
+esp32c3	Flash vendor FM	flash_cap!=0; flash_vendor=3 (FM)
+esp32c3	Flash vendor TT	flash_cap!=0; flash_vendor=4 (TT)
+esp32c3	Flash vendor ZBIT	flash_cap!=0; flash_vendor=5 (ZBIT)
+esp32c3	Embedded Flash 2MB	flash_cap=2
+esp32c3	Embedded Flash 1MB	flash_cap=3
+esp32c3	Embedded Flash 8MB	flash_cap=4
+esp32c5	240MHz	
+esp32c5	BT 5 (LE)	
+esp32c5	IEEE802.15.4	
+esp32c5	No Embedded Flash	flash_cap=0
+esp32c5	No Embedded PSRAM	psram_cap=0
+esp32c5	Single Core + LP Core	
+esp32c5	Wi-Fi 6 (dual-band)	
+esp32c5	Embedded PSRAM 4MB	psram_cap=1
+esp32c5	PSRAM vendor AP_3v3	psram_cap=1,2; psram_vendor=1 (AP_3v3)
+esp32c5	Embedded PSRAM 8MB	psram_cap=2
+esp32c5	Embedded Flash 4MB	flash_cap=1
+esp32c5	Flash vendor XMC	flash_cap=1; flash_vendor=1 (XMC)
+esp32c6	160MHz	
+esp32c6	BT 5 (LE)	
+esp32c6	IEEE802.15.4	
+esp32c6	Single Core + LP Core	
+esp32c6	Wi-Fi 6	
+esp32c6	Embedded Flash 4MB	flash_cap=1
+esp32c6	Embedded Flash 8MB	flash_cap=2
+esp32c61	160MHz	
+esp32c61	BT 5 (LE)	
+esp32c61	No Embedded Flash	flash_cap=0
+esp32c61	No Embedded PSRAM	psram_cap=0
+esp32c61	Single Core	
+esp32c61	Wi-Fi 6	
+esp32c61	Embedded PSRAM 2MB	psram_cap=1
+esp32c61	Embedded PSRAM 8MB	psram_cap=2
+esp32c61	Embedded Flash 4MB	flash_cap=1
+esp32c61	Embedded Flash 8MB	flash_cap=2
+esp32h2	96MHz	
+esp32h2	BT 5 (LE)	
+esp32h2	IEEE802.15.4	
+esp32h2	No Embedded Flash	flash_cap=0
+esp32h2	Single Core	
+esp32h2	Embedded Flash 4MB	flash_cap=1
+esp32h2	Flash vendor XMC	flash_cap=1,2,3; flash_vendor=1 (XMC)
+esp32h2	Flash vendor GD	flash_cap=1,2,3; flash_vendor=2 (GD)
+esp32h2	Flash vendor FM	flash_cap=1,2,3; flash_vendor=3 (FM)
+esp32h2	Flash vendor TT	flash_cap=1,2,3; flash_vendor=4 (TT)
+esp32h2	Embedded Flash 2MB	flash_cap=2
+esp32h2	Embedded Flash 1MB	flash_cap=3
+esp32h21	96MHz	
+esp32h21	BT 5 (LE)	
+esp32h21	IEEE802.15.4	
+esp32h21	Single Core	
+esp32h21	Embedded Flash 4MB	flash_cap=1
+esp32h21	Flash vendor FM	flash_cap!=0; flash_vendor=1 (FM)
+esp32h21	Flash vendor XMC	flash_cap!=0; flash_vendor=2 (XMC)
+esp32h21	Embedded Flash 2MB	flash_cap=2
+esp32h4	96MHz	
+esp32h4	BT 5 (LE)	
+esp32h4	Dual Core	
+esp32h4	IEEE802.15.4	
+esp32h4	No Embedded Flash	flash_cap=0
+esp32h4	No Embedded PSRAM	psram_cap=0
+esp32h4	Embedded PSRAM 8MB	psram_cap=1
+esp32h4	PSRAM vendor AP	psram_cap=1,2; psram_vendor=1 (AP)
+esp32h4	Embedded PSRAM 2MB	psram_cap=2
+esp32h4	Embedded Flash 4MB	flash_cap=1
+esp32h4	Flash vendor FM	flash_cap=1; flash_vendor=1 (FM)
+esp32h4	Flash vendor XMC	flash_cap=1; flash_vendor=2 (XMC)
+esp32h4	Flash vendor PY	flash_cap=1; flash_vendor=3 (PY)
+esp32p4	400MHz	
+esp32p4	Dual Core + LP Core	
+esp32s31	300MHz	
+esp32s31	BT 5.4 (LE)	
+esp32s31	Dual Core + LP Core	
+esp32s31	IEEE802.15.4	
+esp32s31	No Embedded PSRAM	psram_cap=0
+esp32s31	Wi-Fi 6	
+esp32s31	Embedded PSRAM 16MB	psram_cap=1
+esp32s31	PSRAM vendor UniIC	psram_cap=1,2; psram_vendor=1 (UniIC)
+esp32s31	PSRAM vendor AP	psram_cap=1,2; psram_vendor=2 (AP)
+esp32s31	Embedded PSRAM 32MB	psram_cap=2

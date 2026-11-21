@@ -3,6 +3,7 @@
 //  - esp-idf-master/components/esp_hw_support/port/<chip>/chip_info.c : コア数, 機能フラグ (CHIP_FEATURE_*), パッケージごとの分岐
 //  - esp-idf-master/components/soc/<chip>/include/soc/efuse_defs.h    : パッケージ品種 (EFUSE_*PKG*)
 //  - esp-idf-master/components/soc/<chip>/include/soc/Kconfig.soc_caps.in : GPIO 数
+//  - chip_features.csv (check_chip_variant_csv.py の出力)              : eFuse の値で決まる内蔵フラッシュ/PSRAM
 
 require_once __DIR__ . '/pins_lib.php';
 
@@ -97,6 +98,37 @@ function parse_chip_info($chip){
 	);
 }
 
+function read_tsv($path, $columns){
+	$rows = array();
+	if(!file_exists($path)){
+		return $rows;
+	}
+	foreach(file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $i => $line){
+		if($i > 0) $rows[] = array_pad(explode("\t", $line), $columns, '');
+	}
+	return $rows;
+}
+
+// esptool が eFuse の値から判定する内蔵フラッシュ/PSRAM。例: "8MB, 4MB (flash_cap)"
+// esp_chip_info() が立てない場合 (ESP32-S3 の PSRAM など) はここでしか分からない
+function embedded_by_efuse($features, $chip, $kind){
+	$sizes = array();
+	$keys = array();
+	foreach($features as $f){
+		if($f[0] !== $chip || $f[2] === '' || !preg_match('/^Embedded ' . $kind . '\s*(.*)$/', $f[1], $m)){
+			continue;
+		}
+		$sizes[] = $m[1] !== '' ? $m[1] : 'yes';
+		if(preg_match_all('/(\w+)\s*(?:!=|=)/', $f[2], $k)){
+			$keys = array_merge($keys, $k[1]);
+		}
+	}
+	if(!count($sizes)){
+		return '';
+	}
+	return implode(', ', array_unique($sizes)) . ' (' . implode(', ', array_unique($keys)) . ')';
+}
+
 function parse_gpio_count($chip){
 	$path = IDF_DIR . "/components/soc/$chip/include/soc/Kconfig.soc_caps.in";
 	if(file_exists($path) && preg_match('/config SOC_GPIO_PIN_COUNT\s+int\s+default\s+(\d+)/', file_get_contents($path), $m)){
@@ -115,6 +147,7 @@ function collect_chips(){
 		}
 	}
 
+	$esptool_features = read_tsv(__DIR__ . '/chip_features.csv', 3);
 	$result = array();
 	foreach(chip_order($chips) as $chip){
 		$info = parse_chip_info($chip);
@@ -143,6 +176,8 @@ function collect_chips(){
 			'cores' => implode('/', $info['cores']),
 			'gpio_count' => parse_gpio_count($chip),
 			'features' => $features,
+			'flash_by_efuse' => embedded_by_efuse($esptool_features, $chip, 'Flash'),
+			'psram_by_efuse' => embedded_by_efuse($esptool_features, $chip, 'PSRAM'),
 			'variants' => $variants,
 		);
 	}

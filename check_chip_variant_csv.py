@@ -1,47 +1,42 @@
 #!/usr/bin/env python3
-"""チップ品種名 (型番) と、その判定に使う eFuse ビット位置の表を esptool の判定ロジックから作る。
+"""チップの型番・機能と、その判定に使う eFuse ビット位置の表を esptool の判定ロジックから作る。
 
-  python3 check_chip_variant_csv.py variants   型番 <-> 値の条件
-  python3 check_chip_variant_csv.py fields     値 <-> eFuse のブロック/ビット位置
+次の 3 ファイルを書き出す:
+  chip_variants.csv      型番 <-> 値の条件          (esptool の get_chip_description())
+  chip_features.csv      機能 <-> 値の条件          (esptool の get_chip_features())
+  chip_efuse_fields.csv  値   <-> eFuse のブロック/ビット位置
 
-esptool-master/esptool/targets/<chip>.py のクラス定義を ast で読み、eFuse を読む関数
-(get_pkg_version() など) と get_chip_description() だけを取り出して、偽の eFuse メモリの上で実行する。
-esptool 本体は import しないので依存パッケージは不要。
+esptool-master/esptool/targets/<chip>.py のクラス定義を ast で読み、必要な関数だけを取り出して
+偽の eFuse メモリの上で実行する。esptool 本体は import しないので依存パッケージは不要。
 
-出力する 2 つの表だけで「eFuse のビット -> 値 -> 型番」が esptool と同じ結果になることを、
+出力する表だけで「eFuse のビット -> 値 -> 型番/機能」が esptool と同じ結果になることを、
 全ビットパターンで検証してから出力する (合わなければ異常終了)。
 """
 import ast
 import itertools
 import os
+import re
 import sys
 
 ESPTOOL_TARGETS = "esptool-master/esptool/targets"
 IDF_SOC = "esp-idf-master/components/soc"
 IDF_EFUSE = "esp-idf-master/components/efuse"
 
-# 値の名前 -> esptool の読み出し関数
-GETTERS = {
-    "pkg_version": "get_pkg_version",
-    "flash_cap": "get_flash_cap",
-    "psram_cap": "get_psram_cap",
-    "temp": "get_temp",
-    "flash_vendor": "get_flash_vendor",
-    "major_rev": "get_major_chip_version",
-    "minor_rev": "get_minor_chip_version",
-}
-GETTER_KEYS = {v: k for k, v in GETTERS.items()}
-# get_chip_description() が関数を通さず直接読む eFuse: (チップ, read_efuse のワード, マスク) -> 値の名前
-DIRECT_READS = {("esp32", 3, 1): "single_core"}
+# esptool の読み出し関数名 (get_ を除く) -> 表での値の名前
+RENAMES = {"major_chip_version": "major_rev", "minor_chip_version": "minor_rev"}
 # 読み出し関数が使ったベースアドレス定数 -> eFuse ブロック名
 BLOCK_CONSTS = {"EFUSE_RD_REG_BASE": "EFUSE_BLK0", "EFUSE_BLOCK1_ADDR": "EFUSE_BLK1", "EFUSE_BLOCK2_ADDR": "EFUSE_BLK2"}
-# (チップ, アドレス) -> (ブロック名, ブロック先頭のアドレス)。probe 中に記録する
+# (チップ, アドレス) -> (ブロック名, ブロック先頭のアドレス)。実行中に記録する
 ADDR_BLOCK = {}
 
 
 def fail(message):
     print("check_chip_variant_csv.py: " + message, file=sys.stderr)
     sys.exit(1)
+
+
+def getter_key(name):
+    return RENAMES.get(name[4:], name[4:])
 
 
 # ---------------------------------------------------------------- esptool のクラスを読む
@@ -88,8 +83,16 @@ def build_chip(classes, class_name):
     return consts, methods
 
 
+class NewInput(Exception):
+    pass
+
+
 class FakeChip:
-    """esptool の関数を偽の eFuse メモリの上で動かす。"""
+    """esptool の関数を偽の eFuse メモリの上で動かす。
+
+    overrides を渡すと、get_xxx() はメモリを読まずに overrides[関数名] を返す
+    (無ければ NewInput)。overrides が None なら全部の関数を本物のままメモリの上で動かす。
+    """
 
     def __init__(self, chip, consts, methods, memory=None, background=0, overrides=None):
         self._chip = chip
@@ -97,14 +100,14 @@ class FakeChip:
         self._methods = methods
         self._memory = memory or {}
         self._background = background
-        self._overrides = overrides  # 値の名前 -> 値 (関数の結果を直接指定する)
-        self.reads = []
+        self._overrides = overrides
         self._base = None
+        self.reads = []
 
     def __getattr__(self, name):
-        if self._overrides is not None and name in GETTER_KEYS:
-            return lambda: self._override(GETTER_KEYS[name])
         if name in self._methods:
+            if self._overrides is not None and name.startswith("get_"):
+                return lambda: self._override(name)
             return lambda *args: self._methods[name](self, *args)
         if name in self._consts:
             if name in BLOCK_CONSTS:
@@ -112,14 +115,12 @@ class FakeChip:
             return self._consts[name]
         raise AttributeError(f"{self._chip}: unsupported access self.{name}")
 
-    def _override(self, key):
-        if key not in self._overrides:
-            raise KeyError(key)
-        return self._overrides[key]
+    def _override(self, name):
+        if name not in self._overrides:
+            raise NewInput(name)
+        return self._overrides[name]
 
     def read_reg(self, addr, *args):
-        if self._overrides is not None:
-            raise AttributeError(f"{self._chip}: get_chip_description() reads register 0x{addr:x} directly")
         self.reads.append(addr)
         if self._base is not None and 0 <= addr - self._base[1] < 4 * 8:
             ADDR_BLOCK[(self._chip, addr)] = self._base
@@ -127,17 +128,10 @@ class FakeChip:
         return self._memory.get(addr, self._background)
 
     def read_efuse(self, word):
-        if self._overrides is not None:
-            for (chip, w, mask), key in DIRECT_READS.items():
-                if chip == self._chip and w == word:
-                    return self._override(key) * mask
-            raise AttributeError(f"{self._chip}: get_chip_description() reads eFuse word {word} directly")
         if "read_efuse" in self._methods:
             return self._methods["read_efuse"](self, word)
         return self.read_reg(self._consts["EFUSE_RD_REG_BASE"] + 4 * word)
 
-
-# ---------------------------------------------------------------- eFuse のビット位置を割り出す
 
 def locate(chip, addr, bit):
     """レジスタのアドレスとビット -> (ブロック名, ブロック内のビット位置)"""
@@ -147,100 +141,170 @@ def locate(chip, addr, bit):
     return f"register 0x{addr:08X}", bit
 
 
-def probe(chip, consts, methods, getter):
-    """読み出し関数が見ているビットを 1 つずつ反転させて調べる。
-
-    戻り値: bits = [(addr, bit), ...] (下位から) と、全ビットパターンでの結果 table = {生の値: 関数の結果}
-    """
-    def call(memory, background):
-        fake = FakeChip(chip, consts, methods, memory, background)
-        return methods[getter](fake), fake.reads
-
-    ones = 0xFFFFFFFF
-    base0, reads0 = call({}, 0)
-    base1, reads1 = call({}, ones)
-    bits = []
-    for addr in sorted(set(reads0 + reads1)):
-        for bit in range(32):
-            changed0 = call({addr: 1 << bit}, 0)[0] != base0
-            changed1 = call({addr: ones ^ (1 << bit)}, ones)[0] != base1
-            if changed0 or changed1:
-                weight = call({addr: 1 << bit}, 0)[0]
-                bits.append((weight if isinstance(weight, int) and weight else 1 << 62, addr, bit))
-    # 結果への重みが小さいビットを下位にする (重みが分からないものはアドレス順)
-    bits = [(addr, bit) for _, addr, bit in sorted(bits)]
-    if len(bits) > 12:
-        fail(f"{chip}: {getter}() depends on {len(bits)} bits")
-
-    table = {}
-    for raw in range(1 << len(bits)):
-        memory = {}
+def memory_of(bit_values):
+    """[(bits, 生の値)] -> {アドレス: ワード}"""
+    memory = {}
+    for bits, raw in bit_values:
         for i, (addr, bit) in enumerate(bits):
             if raw >> i & 1:
                 memory[addr] = memory.get(addr, 0) | 1 << bit
-        table[raw] = call(memory, 0)[0]
-    return bits, table
+    return memory
 
 
-def probe_chip(chip, consts, methods):
-    """値の名前 -> {bits, table, linear}"""
-    fields = {}
-    for key, getter in GETTERS.items():
-        if getter not in methods:
+def load_idf_fields(chip):
+    """ESP-IDF の eFuse テーブル: [(項目名, ブロック, 開始ビット, ビット数)]"""
+    path = os.path.join(IDF_EFUSE, chip, "esp_efuse_table.csv")
+    rows = []
+    if not os.path.exists(path):
+        return rows
+    name = ""
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
             continue
-        try:
-            bits, table = probe(chip, consts, methods, getter)
-        except AttributeError:
-            continue  # このチップでは使えない読み出し関数 (get_chip_description() が使っていなければ問題ない)
-        if not bits:
+        cols = [c.strip() for c in line.split(",", 4)]
+        if len(cols) < 4 or not cols[2].isdigit() or not cols[3].isdigit():
             continue
-        fields[key] = {"bits": bits, "table": table, "linear": all(raw == value for raw, value in table.items())}
-    for (c, word, mask), key in DIRECT_READS.items():
-        if c == chip:
-            addr = consts["EFUSE_RD_REG_BASE"] + 4 * word
-            ADDR_BLOCK[(chip, addr)] = ("EFUSE_BLK0", consts["EFUSE_RD_REG_BASE"])
-            bits = [(addr, b) for b in range(32) if mask >> b & 1]
-            fields[key] = {"bits": bits, "table": {raw: raw for raw in range(1 << len(bits))}, "linear": True}
-    return fields
+        name = cols[0] or name  # 名前が空の行は直前の項目の続き
+        if "." not in name:
+            rows.append((name, cols[1], int(cols[2]), int(cols[3])))
+    return rows
 
 
-# ---------------------------------------------------------------- 型番と条件を列挙する
-
-def dimension_values(fields, dim):
-    """get_chip_description() に渡す値の候補。revision は (major, minor)。"""
-    if dim == "revision":
-        return sorted(itertools.product(dimension_values(fields, "major_rev"), dimension_values(fields, "minor_rev")))
-    if dim == "flash_vendor":
-        return sorted(fields[dim]["table"])  # 条件は eFuse の生の値で書く
-    return sorted(set(fields[dim]["table"].values()))
+def idf_names(idf_fields, block, bit_start, count=1):
+    return [n for n, b, s, c in idf_fields if b == block and s < bit_start + count and bit_start < s + c]
 
 
-def describe_name(chip, consts, methods, fields, values):
-    overrides = dict(values)
-    if "revision" in overrides:
-        overrides["major_rev"], overrides["minor_rev"] = overrides.pop("revision")
-    if "flash_vendor" in overrides:
-        overrides["flash_vendor"] = fields["flash_vendor"]["table"][overrides["flash_vendor"]]
-    fake = FakeChip(chip, consts, methods, overrides=overrides)
-    return methods["get_chip_description"](fake).split(" (revision")[0]
+# ---------------------------------------------------------------- 値の読み出し位置を割り出す
+
+class Chip:
+    def __init__(self, name, consts, methods):
+        self.name = name
+        self.consts = consts
+        self.methods = methods
+        self.idf_fields = load_idf_fields(name)
+        self.fields = {}  # 値の名前 -> {bits, table, getter}
+
+    def run(self, func, memory=None, background=0, overrides=None):
+        fake = FakeChip(self.name, self.consts, self.methods, memory, background, overrides)
+        return self.methods[func](fake), fake.reads
+
+    def probe_getter(self, getter):
+        """読み出し関数が見ているビットを 1 つずつ反転させて調べ、全ビットパターンでの結果を記録する。"""
+        key = getter_key(getter)
+        if key in self.fields:
+            return key
+        ones = 0xFFFFFFFF
+        base0, reads0 = self.run(getter)
+        base1, reads1 = self.run(getter, background=ones)
+        found = []
+        for addr in sorted(set(reads0 + reads1)):
+            for bit in range(32):
+                low = self.run(getter, {addr: 1 << bit})[0]
+                high = self.run(getter, {addr: ones ^ (1 << bit)}, ones)[0]
+                if low != base0 or high != base1:
+                    # 結果への重みが小さいビットを下位にする (重みが分からないものはアドレス順)
+                    weight = low if isinstance(low, int) and not isinstance(low, bool) and low else 1 << 62
+                    found.append((weight, addr, bit))
+        bits = [(addr, bit) for _, addr, bit in sorted(found)]
+        if len(bits) > 12:
+            fail(f"{self.name}: {getter}() depends on {len(bits)} bits")
+        table = {raw: self.run(getter, memory_of([(bits, raw)]))[0] for raw in range(1 << len(bits))}
+        self.fields[key] = {"bits": bits, "table": table, "getter": getter}
+        return key
+
+    def add_direct(self, addr, bit):
+        """関数が読み出し関数を通さず直接見ているビット。ESP-IDF の項目名を値の名前にする。"""
+        block, pos = locate(self.name, addr, bit)
+        names = idf_names(self.idf_fields, block, pos)
+        key = names[0].lower() if names else f"{block.lower()}_bit{pos}"
+        field = self.fields.setdefault(key, {"bits": [], "table": {}, "getter": None})
+        if field["getter"] is not None:
+            fail(f"{self.name}: '{key}' is read both directly and through {field['getter']}()")
+        if (addr, bit) not in field["bits"]:
+            field["bits"] = sorted(field["bits"] + [(addr, bit)])
+            field["table"] = {raw: raw for raw in range(1 << len(field["bits"]))}
+        return key
+
+    def is_labeled(self, key):
+        """結果が数値でない読み出し関数 (ベンダー名など)。条件は eFuse の生の値で書く。"""
+        return any(not isinstance(v, int) or isinstance(v, bool) for v in self.fields[key]["table"].values())
+
+    def values(self, key):
+        """条件に書く値の候補。"""
+        table = self.fields[key]["table"]
+        return sorted(table) if self.is_labeled(key) else sorted(set(table.values()))
+
+    def table_value(self, key, raw):
+        """eFuse の生の値 -> 条件に書く値"""
+        return raw if self.is_labeled(key) else self.fields[key]["table"][raw]
 
 
-def enumerate_names(chip, consts, methods, fields):
-    """使われた値の種類を調べながら全組み合わせを実行し、{型番: [値の組み合わせ, ...]} を返す。"""
-    dims = []
+# ---------------------------------------------------------------- 関数の結果と条件を列挙する
+
+def analyze(chip, func, normalize):
+    """func の結果を決める値をすべて見つけ、全組み合わせでの結果を返す。
+
+    戻り値: keys (値の名前), results = [(値の辞書, 結果のラベル集合), ...]
+    """
+    keys = []
+    direct_addrs = set()
     while True:
-        names = {}
+        getters = [k for k in keys if chip.fields[k]["getter"]]
+        directs = [k for k in keys if not chip.fields[k]["getter"]]
         try:
-            for combo in itertools.product(*(dimension_values(fields, d) for d in dims)):
-                values = dict(zip(dims, combo))
-                names.setdefault(describe_name(chip, consts, methods, fields, values), []).append(values)
-        except KeyError as e:
-            dim = "revision" if e.args[0] in ("major_rev", "minor_rev") else e.args[0]
-            if dim in dims or (dim != "revision" and dim not in fields) or (dim == "revision" and "major_rev" not in fields):
-                fail(f"{chip}: cannot find where '{dim}' is read from")
-            dims.append(dim)
-            continue
-        return dims, names
+            # 直接読んでいるワードは、ほかの値のすべての組み合わせのもとでビットを反転させて調べる
+            added = False
+            before = {k: len(chip.fields[k]["bits"]) for k in directs}
+            for combo in itertools.product(*(chip.values(k) for k in getters)):
+                overrides = {chip.fields[k]["getter"]: (chip.fields[k]["table"][v] if chip.is_labeled(k) else v) for k, v in zip(getters, combo)}
+                for background in (0, 0xFFFFFFFF):
+                    base, reads = chip.run(func, background=background, overrides=overrides)
+                    direct_addrs |= set(reads)
+                    for addr in sorted(direct_addrs):
+                        for bit in range(32):
+                            out, reads = chip.run(func, {addr: background ^ (1 << bit)}, background, overrides)
+                            direct_addrs |= set(reads)
+                            if normalize(out) != normalize(base):
+                                key = chip.add_direct(addr, bit)
+                                if key not in keys:
+                                    keys.append(key)
+                                    added = True
+            if added or any(len(chip.fields[k]["bits"]) != before[k] for k in directs):
+                continue  # 値が増えたので、その組み合わせも含めて調べ直す
+
+            results = []
+            for combo in itertools.product(*(chip.values(k) for k in keys)):
+                values = dict(zip(keys, combo))
+                overrides = {chip.fields[k]["getter"]: (chip.fields[k]["table"][values[k]] if chip.is_labeled(k) else values[k]) for k in getters}
+                memory = memory_of([(chip.fields[k]["bits"], values[k]) for k in directs])
+                out, reads = chip.run(func, memory, 0, overrides)
+                if set(reads) - direct_addrs:
+                    direct_addrs |= set(reads)
+                    raise NewInput(None)
+                results.append((values, normalize(out)))
+            return keys, results
+        except NewInput as e:
+            if e.args[0] is not None:
+                key = chip.probe_getter(e.args[0])
+                if key in keys:
+                    fail(f"{chip.name}: {e.args[0]}() requested twice")
+                keys.append(key)
+
+
+def merge_revision(chip, keys, results):
+    """major_rev と minor_rev を revision = (major, minor) の 1 項目にまとめる。"""
+    if "major_rev" not in keys or "minor_rev" not in keys:
+        return keys, {k: chip.values(k) for k in keys}, results
+    dims = [k for k in keys if k not in ("major_rev", "minor_rev")] + ["revision"]
+    full = {k: chip.values(k) for k in dims if k != "revision"}
+    full["revision"] = sorted(itertools.product(chip.values("major_rev"), chip.values("minor_rev")))
+    merged = []
+    for values, labels in results:
+        values = dict(values)
+        values["revision"] = (values.pop("major_rev"), values.pop("minor_rev"))
+        merged.append((values, labels))
+    return dims, full, merged
 
 
 def split_rectangles(dims, combos):
@@ -266,6 +330,19 @@ def split_rectangles(dims, combos):
     return result
 
 
+def build_rows(dims, results):
+    """[(ラベル, 条件の直積)]。ラベルは最初に現れた順。"""
+    combos = {}
+    for values, labels in results:
+        for label in sorted(labels):  # 集合の順序に依存させない (出力を毎回同じにする)
+            combos.setdefault(label, []).append(values)
+    rows = []
+    for label, values in combos.items():
+        for rect in split_rectangles(dims, values):
+            rows.append((label, rect))
+    return rows
+
+
 def format_revision(seen, full):
     first, last = full.index(seen[0]), full.index(seen[-1])
     if last - first + 1 != len(seen):
@@ -277,99 +354,82 @@ def format_revision(seen, full):
     return "revision=v%d.%d..v%d.%d" % (seen[0] + seen[-1])
 
 
-def format_condition(fields, dims, rect):
+def format_condition(chip, dims, full, rect):
     """全範囲で成り立つ項目は省く。"""
     parts = []
     for d in dims:
-        full = dimension_values(fields, d)
-        seen = [v for v in full if v in rect[d]]
-        if len(seen) == len(full):
+        seen = [v for v in full[d] if v in rect[d]]
+        if len(seen) == len(full[d]):
             continue
         if d == "revision":
-            parts.append(format_revision(seen, full))
+            parts.append(format_revision(seen, full[d]))
             continue
-        excluded = [v for v in full if v not in rect[d]]
+        excluded = [v for v in full[d] if v not in rect[d]]
         op, shown = ("!=", excluded) if len(excluded) <= 2 and len(seen) > 2 else ("=", seen)
         text = d + op + ",".join(str(v) for v in shown)
-        if d == "flash_vendor":
-            text += " (" + ",".join(fields[d]["table"][v] or "none" for v in shown) + ")"
+        if chip.is_labeled(d):
+            text += " (" + ",".join(str(chip.fields[d]["table"][v] or "none") for v in shown) + ")"
         parts.append(text)
     return "; ".join(parts)
 
 
-def is_unknown(name):
-    return "?" in name or "unknown" in name.lower()
-
-
-def build_variants(chip, consts, methods, fields):
-    """[(型番, 条件の直積)] と、条件に使われた値の種類"""
-    dims, names = enumerate_names(chip, consts, methods, fields)
-    rows = []
-    for name, combos in names.items():
-        if is_unknown(name):
-            continue
-        for rect in split_rectangles(dims, combos):
-            rows.append((name, rect))
-    return dims, rows
-
-
-# ---------------------------------------------------------------- 検証: eFuse のビット -> 表 -> 型番
-
-def verify(chip, consts, methods, fields, dims, rows):
-    """出力する表だけで引いた型番が、esptool を偽の eFuse メモリの上で動かした結果と一致するか全数確認する。"""
-    keys = []
-    for d in dims:
-        keys.extend(["major_rev", "minor_rev"] if d == "revision" else [d])
-    for raws in itertools.product(*(range(1 << len(fields[k]["bits"])) for k in keys)):
-        memory = {}
-        values = {}
-        for k, raw in zip(keys, raws):
-            for i, (addr, bit) in enumerate(fields[k]["bits"]):
-                if raw >> i & 1:
-                    memory[addr] = memory.get(addr, 0) | 1 << bit
-            # 表から引くときの値: ビットを並べた値そのもの。そうでない項目は fields 表に「non-linear」と書いてある
-            values[k] = raw if (fields[k]["linear"] or k == "flash_vendor") else fields[k]["table"][raw]
-        if "major_rev" in values:
+def verify(chip, func, normalize, keys, dims, rows):
+    """出力する表だけで引いた結果が、esptool を偽の eFuse メモリの上で動かした結果と一致するか全数確認する。"""
+    for raws in itertools.product(*(range(1 << len(chip.fields[k]["bits"])) for k in keys)):
+        memory = memory_of([(chip.fields[k]["bits"], raw) for k, raw in zip(keys, raws)])
+        values = {k: chip.table_value(k, raw) for k, raw in zip(keys, raws)}
+        if "revision" in dims:
             values["revision"] = (values.pop("major_rev"), values.pop("minor_rev"))
+        expected = normalize(chip.run(func, memory)[0])
+        found = [label for label, rect in rows if all(values[d] in rect[d] for d in dims)]
+        if len(found) != len(set(found)) or set(found) != expected:
+            fail(f"{chip.name}: {func}: table lookup {sorted(found)} != esptool {sorted(expected)} for {values}")
 
-        expected = methods["get_chip_description"](FakeChip(chip, consts, methods, memory)).split(" (revision")[0]
-        found = [name for name, rect in rows if all(values[d] in rect[d] for d in dims)]
-        if len(found) > 1 or (found and found[0] != expected) or (not found and not is_unknown(expected)):
-            fail(f"{chip}: table lookup {found} != esptool '{expected}' for {values}")
+
+def tabulate(chip, func, normalize):
+    keys, results = analyze(chip, func, normalize)
+    dims, full, results = merge_revision(chip, keys, results)
+    rows = build_rows(dims, results)
+    verify(chip, func, normalize, keys, dims, rows)
+    return keys, [(label, format_condition(chip, dims, full, rect)) for label, rect in rows]
+
+
+# ---------------------------------------------------------------- 結果のラベル
+
+def normalize_description(result):
+    name = result.split(" (revision")[0]
+    return set() if "?" in name or "unknown" in name.lower() else {name}
+
+
+def normalize_features(result):
+    """「Embedded Flash 8MB (XMC)」は容量とベンダーに分ける。Unknown は表に載せない。"""
+    labels = set()
+    for item in result:
+        m = re.match(r"^((?:Unknown )?Embedded (Flash|PSRAM)[^()]*) \(([^()]*)\)$", item)
+        if m:
+            item = m.group(1)
+            if m.group(3):
+                labels.add(f"{m.group(2)} vendor {m.group(3)}")
+        if "unknown" not in item.lower():
+            labels.add(item)
+    return labels
 
 
 # ---------------------------------------------------------------- eFuse 項目表
 
-def load_idf_fields(chip):
-    """ESP-IDF の eFuse テーブル: [(項目名, ブロック, 開始ビット, ビット数)]"""
-    path = os.path.join(IDF_EFUSE, chip, "esp_efuse_table.csv")
+def field_rows(chip, keys):
+    """値の名前ごとに、連続するビットをまとめた行を返す。条件に使われ、検証を通った項目だけを出す。"""
     rows = []
-    if not os.path.exists(path):
-        return rows
-    name = ""
-    for line in open(path, encoding="utf-8"):
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        cols = [c.strip() for c in line.split(",", 4)]
-        if len(cols) < 4 or not cols[2].isdigit() or not cols[3].isdigit():
-            continue
-        name = cols[0] or name  # 名前が空の行は直前の項目の続き
-        if "." not in name:
-            rows.append((name, cols[1], int(cols[2]), int(cols[3])))
-    return rows
-
-
-def field_rows(chip, fields, dims, idf_fields):
-    """値の名前ごとに、連続するビットをまとめた行を返す。型番の条件に使われ、検証を通った項目だけを出す。"""
-    used = []
-    for d in dims:
-        used.extend(["major_rev", "minor_rev"] if d == "revision" else [d])
-    rows = []
-    for key, field in fields.items():
-        if key not in used:
-            continue
-        located = [locate(chip, addr, bit) for addr, bit in field["bits"]]
+    for key in keys:
+        field = chip.fields[key]
+        located = [locate(chip.name, addr, bit) for addr, bit in field["bits"]]
+        linear = all(raw == value for raw, value in field["table"].items())
+        if chip.is_labeled(key):
+            note = "; ".join(f"{raw}={name}" for raw, name in sorted(field["table"].items()) if name)
+        elif not linear:
+            note = "non-linear: " + "; ".join(f"{raw}->{value}" for raw, value in sorted(field["table"].items()))
+        else:
+            note = ""
         start = 0
         while start < len(located):
             end = start
@@ -377,46 +437,36 @@ def field_rows(chip, fields, dims, idf_fields):
                 end += 1
             block, bit_start = located[start]
             count = end - start + 1
-            names = [n for n, b, s, c in idf_fields if b == block and s < bit_start + count and bit_start < s + c]
-            note = ""
-            if key == "flash_vendor":
-                note = "; ".join(f"{raw}={name}" for raw, name in sorted(field["table"].items()) if name)
-            elif not field["linear"]:
-                note = "non-linear: " + "; ".join(f"{raw}->{value}" for raw, value in sorted(field["table"].items()))
-            rows.append((chip, key, block, bit_start, count, start, ",".join(dict.fromkeys(names)), note))
+            names = idf_names(chip.idf_fields, block, bit_start, count)
+            rows.append((chip.name, key, block, bit_start, count, start, ",".join(dict.fromkeys(names)), note))
             start = end + 1
     return rows
 
 
 def main():
-    mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    if mode not in ("variants", "fields"):
-        fail("usage: check_chip_variant_csv.py variants|fields")
-
     classes, main_class = load_classes()
     idf_chips = set(os.listdir(IDF_SOC))
     first = ["esp32", "esp32s2", "esp32s3"]
-    chips = sorted(c for c in main_class if c.startswith("esp32") and c in idf_chips)
-    chips = [c for c in first if c in chips] + [c for c in chips if c not in first]
+    names = sorted(c for c in main_class if c.startswith("esp32") and c in idf_chips)
+    names = [c for c in first if c in names] + [c for c in names if c not in first]
 
-    if mode == "variants":
-        print("chip\tname\tcondition")
-    else:
-        print("chip\tkey\tblock\tbit_start\tbit_count\tvalue_shift\tidf_field\tnote")
-    for chip in chips:
-        consts, methods = build_chip(classes, main_class[chip])
-        if "get_chip_description" not in methods:
-            fail(f"{chip}: get_chip_description() not found")
-        fields = probe_chip(chip, consts, methods)
-        dims, rows = build_variants(chip, consts, methods, fields)
-        verify(chip, consts, methods, fields, dims, rows)
+    variants = ["chip\tname\tcondition"]
+    features = ["chip\tfeature\tcondition"]
+    fields = ["chip\tkey\tblock\tbit_start\tbit_count\tvalue_shift\tidf_field\tnote"]
+    for name in names:
+        chip = Chip(name, *build_chip(classes, main_class[name]))
+        for func in ("get_chip_description", "get_chip_features"):
+            if func not in chip.methods:
+                fail(f"{name}: {func}() not found")
+        keys1, rows1 = tabulate(chip, "get_chip_description", normalize_description)
+        keys2, rows2 = tabulate(chip, "get_chip_features", normalize_features)
+        variants += [f"{name}\t{label}\t{condition}" for label, condition in rows1]
+        features += [f"{name}\t{label}\t{condition}" for label, condition in rows2]
+        fields += ["\t".join(str(v) for v in row) for row in field_rows(chip, list(dict.fromkeys(keys1 + keys2)))]
 
-        if mode == "variants":
-            for name, rect in rows:
-                print(f"{chip}\t{name}\t{format_condition(fields, dims, rect)}")
-        else:
-            for row in field_rows(chip, fields, dims, load_idf_fields(chip)):
-                print("\t".join(str(v) for v in row))
+    for path, lines in (("chip_variants.csv", variants), ("chip_features.csv", features), ("chip_efuse_fields.csv", fields)):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

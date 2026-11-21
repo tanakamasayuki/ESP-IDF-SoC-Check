@@ -1,10 +1,10 @@
 chip	name	condition
-esp32	ESP32-D0WDQ6	pkg_version=0; revision<v3.0; single_core=0
-esp32	ESP32-S0WDQ6	pkg_version=0; single_core=1
-esp32	ESP32-D0WDQ6-V3	pkg_version=0; revision>=v3.0; single_core=0
-esp32	ESP32-D0WD	pkg_version=1; revision<v3.0; single_core=0
-esp32	ESP32-S0WD	pkg_version=1; single_core=1
-esp32	ESP32-D0WD-V3	pkg_version=1; revision>=v3.0; single_core=0
+esp32	ESP32-D0WDQ6	pkg_version=0; disable_app_cpu=0; revision<v3.0
+esp32	ESP32-S0WDQ6	pkg_version=0; disable_app_cpu=1
+esp32	ESP32-D0WDQ6-V3	pkg_version=0; disable_app_cpu=0; revision>=v3.0
+esp32	ESP32-D0WD	pkg_version=1; disable_app_cpu=0; revision<v3.0
+esp32	ESP32-S0WD	pkg_version=1; disable_app_cpu=1
+esp32	ESP32-D0WD-V3	pkg_version=1; disable_app_cpu=0; revision>=v3.0
 esp32	ESP32-D2WD	pkg_version=2
 esp32	ESP32-U4WDH	pkg_version=4
 esp32	ESP32-PICO-D4	pkg_version=5; revision<v3.0
@@ -76,18 +76,18 @@ esp32c61	ESP32-C61HF8R2LA	temp=1; flash_cap=2; psram_cap=1; pkg_version=3
 esp32c61	ESP32-C61HF8R8	temp=1; flash_cap=2; psram_cap=2; pkg_version=0,1,2
 esp32c61	ESP32-C61HF8R8LA	temp=1; flash_cap=2; psram_cap=2; pkg_version=3
 esp32h2	ESP32-H2	flash_cap=0; pkg_version=0
-esp32h2	ESP32-H2FH4	flash_cap=1; pkg_version=0; revision<v1.2; temp=1
-esp32h2	ESP32-H2FN4	flash_cap=1; pkg_version=0; revision<v1.2; temp=2
-esp32h2	ESP32-H2FH4S	flash_cap=1; pkg_version=0; revision>=v1.2; temp=1
-esp32h2	ESP32-H2FN4S	flash_cap=1; pkg_version=0; revision>=v1.2; temp=2
-esp32h2	ESP32-H2FH2	flash_cap=2; pkg_version=0; revision<v1.2; temp=1
-esp32h2	ESP32-H2FN2	flash_cap=2; pkg_version=0; revision<v1.2; temp=2
-esp32h2	ESP32-H2FH2S	flash_cap=2; pkg_version=0; revision>=v1.2; temp=1
-esp32h2	ESP32-H2FN2S	flash_cap=2; pkg_version=0; revision>=v1.2; temp=2
-esp32h2	ESP32-H2FH1	flash_cap=3; pkg_version=0; revision<v1.2; temp=1
-esp32h2	ESP32-H2FN1	flash_cap=3; pkg_version=0; revision<v1.2; temp=2
-esp32h2	ESP32-H2FH1S	flash_cap=3; pkg_version=0; revision>=v1.2; temp=1
-esp32h2	ESP32-H2FN1S	flash_cap=3; pkg_version=0; revision>=v1.2; temp=2
+esp32h2	ESP32-H2FH4	flash_cap=1; pkg_version=0; temp=1; revision<v1.2
+esp32h2	ESP32-H2FN4	flash_cap=1; pkg_version=0; temp=2; revision<v1.2
+esp32h2	ESP32-H2FH4S	flash_cap=1; pkg_version=0; temp=1; revision>=v1.2
+esp32h2	ESP32-H2FN4S	flash_cap=1; pkg_version=0; temp=2; revision>=v1.2
+esp32h2	ESP32-H2FH2	flash_cap=2; pkg_version=0; temp=1; revision<v1.2
+esp32h2	ESP32-H2FN2	flash_cap=2; pkg_version=0; temp=2; revision<v1.2
+esp32h2	ESP32-H2FH2S	flash_cap=2; pkg_version=0; temp=1; revision>=v1.2
+esp32h2	ESP32-H2FN2S	flash_cap=2; pkg_version=0; temp=2; revision>=v1.2
+esp32h2	ESP32-H2FH1	flash_cap=3; pkg_version=0; temp=1; revision<v1.2
+esp32h2	ESP32-H2FN1	flash_cap=3; pkg_version=0; temp=2; revision<v1.2
+esp32h2	ESP32-H2FH1S	flash_cap=3; pkg_version=0; temp=1; revision>=v1.2
+esp32h2	ESP32-H2FN1S	flash_cap=3; pkg_version=0; temp=2; revision>=v1.2
 esp32h21	ESP32-H21N	temp=0; flash_cap=0
 esp32h21	ESP32-H21NF4	temp=0; flash_cap=1
 esp32h21	ESP32-H21NF2	temp=0; flash_cap=2

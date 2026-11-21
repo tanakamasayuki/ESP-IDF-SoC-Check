@@ -14,9 +14,9 @@ php check_soc_csv.php >soc.csv
 php check_soc_html.php >soc.html
 php check_pin_csv.php >pins.csv
 php check_pin_html.php >pins.html
+# chip_variants.csv / chip_features.csv / chip_efuse_fields.csv を書き出す (chips.csv, chips.html が読む)
+python3 check_chip_variant_csv.py
 php check_chip_csv.php >chips.csv
-python3 check_chip_variant_csv.py variants >chip_variants.csv
-python3 check_chip_variant_csv.py fields >chip_efuse_fields.csv
 php check_chip_html.php >chips.html
 
 rm -rfv esp-idf-master esptool-master

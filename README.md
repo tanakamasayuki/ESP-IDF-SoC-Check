@@ -26,6 +26,8 @@ https://tanakamasayuki.github.io/ESP-IDF-SoC-Check/chips.csv
 
 https://tanakamasayuki.github.io/ESP-IDF-SoC-Check/chip_variants.csv
 
+https://tanakamasayuki.github.io/ESP-IDF-SoC-Check/chip_features.csv
+
 https://tanakamasayuki.github.io/ESP-IDF-SoC-Check/chip_efuse_fields.csv
 
 Variant names (e.g. ESP32-S0WD, ESP32-PICO-V3) are enumerated from esptool's chip detection logic. The eFuse bit positions needed to detect a variant yourself are listed alongside.

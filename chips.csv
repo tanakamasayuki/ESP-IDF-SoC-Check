@@ -1,31 +1,31 @@
-chip	variant	pkg_id	cores	gpio_count	wifi	bt	ble	ieee802154	emb_flash	emb_psram	note
-esp32			1/2	40	y	efuse	efuse		variant	variant	
-esp32	ESP32D0WDQ6	0									
-esp32	ESP32D0WDQ5	1									
-esp32	ESP32D2WDQ5	2							y		
-esp32	ESP32PICOD2	4									Deprecated: this chip was never mass produced
-esp32	ESP32U4WDH	4							y		
-esp32	ESP32PICOD4	5							y		
-esp32	ESP32PICOV302	6							y	y	
-esp32	ESP32D0WDR2V3	7								y	
-esp32s2			1	47	y				variant		
-esp32s2	ESP32-S2	0									
-esp32s2	ESP32-S2FH16	1							y		
-esp32s2	ESP32-S2FH32	2							y		
-esp32s3			2	49	y		y				
-esp32s3	ESP32S3	0									QFN56
-esp32s3	ESP32S3PICO	1									LGA56
-esp32c2			1	21	y		y		y		
-esp32c3			1	22	y		y				
-esp32c3	ESP32C3	0									QFN32
-esp32c3	ESP8685	1									QFN28
-esp32c3	ESP32C3AZ	2									QFN32
-esp32c3	ESP8686	3									QFN24
-esp32c5			1	29	y		y	y			
-esp32c6			1	31	y		y	y			
-esp32c61			1	30	y		y				
-esp32h2			1	28			y	y			
-esp32h21			1	26			y	y			
-esp32h4			2	40			y	y			
-esp32p4			2	55							
-esp32s31			2	62	y	y	y	y		y	
+chip	variant	pkg_id	cores	gpio_count	wifi	bt	ble	ieee802154	emb_flash	emb_psram	flash_by_efuse	psram_by_efuse	note
+esp32			1/2	40	y	efuse	efuse		variant	variant	yes (pkg_version)	yes (pkg_version)	
+esp32	ESP32D0WDQ6	0											
+esp32	ESP32D0WDQ5	1											
+esp32	ESP32D2WDQ5	2							y				
+esp32	ESP32PICOD2	4											Deprecated: this chip was never mass produced
+esp32	ESP32U4WDH	4							y				
+esp32	ESP32PICOD4	5							y				
+esp32	ESP32PICOV302	6							y	y			
+esp32	ESP32D0WDR2V3	7								y			
+esp32s2			1	47	y				variant		2MB, 4MB (flash_cap)	2MB, 4MB (psram_cap)	
+esp32s2	ESP32-S2	0											
+esp32s2	ESP32-S2FH16	1							y				
+esp32s2	ESP32-S2FH32	2							y				
+esp32s3			2	49	y		y				8MB, 4MB (flash_cap)	8MB, 2MB, 16MB, 4MB (psram_cap)	
+esp32s3	ESP32S3	0											QFN56
+esp32s3	ESP32S3PICO	1											LGA56
+esp32c2			1	21	y		y		y		4MB, 2MB, 1MB (flash_cap)		
+esp32c3			1	22	y		y				4MB, 2MB, 1MB, 8MB (flash_cap)		
+esp32c3	ESP32C3	0											QFN32
+esp32c3	ESP8685	1											QFN28
+esp32c3	ESP32C3AZ	2											QFN32
+esp32c3	ESP8686	3											QFN24
+esp32c5			1	29	y		y	y			4MB (flash_cap)	4MB, 8MB (psram_cap)	
+esp32c6			1	31	y		y	y			4MB, 8MB (flash_cap)		
+esp32c61			1	30	y		y				4MB, 8MB (flash_cap)	2MB, 8MB (psram_cap)	
+esp32h2			1	28			y	y			4MB, 2MB, 1MB (flash_cap)		
+esp32h21			1	26			y	y			4MB, 2MB (flash_cap)		
+esp32h4			2	40			y	y			4MB (flash_cap)	8MB, 2MB (psram_cap)	
+esp32p4			2	55									
+esp32s31			2	62	y	y	y	y		y		16MB, 32MB (psram_cap)	

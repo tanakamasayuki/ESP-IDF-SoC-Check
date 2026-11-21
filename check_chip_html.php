@@ -2,17 +2,11 @@
 require __DIR__ . '/chips_lib.php';
 $data = collect_chips();
 function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
-// check_chip_variant_csv.py の出力 (esptool の型番判定と eFuse のビット位置)
-function read_tsv($path, $columns){
-	$rows = array();
-	foreach(file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $i => $line){
-		if($i > 0) $rows[] = array_pad(explode("\t", $line), $columns, '');
-	}
-	return $rows;
-}
+// check_chip_variant_csv.py の出力 (esptool の型番・機能判定と eFuse のビット位置)
 $variant_names = read_tsv(__DIR__ . '/chip_variants.csv', 3);
+$esptool_features = read_tsv(__DIR__ . '/chip_features.csv', 3);
 $efuse_fields = read_tsv(__DIR__ . '/chip_efuse_fields.csv', 8);
-$labels = array('WIFI_BGN' => 'Wi-Fi', 'BT' => 'BT Classic', 'BLE' => 'BLE', 'IEEE802154' => 'IEEE 802.15.4', 'EMB_FLASH' => 'Embedded flash', 'EMB_PSRAM' => 'Embedded PSRAM');
+$labels = array('WIFI_BGN' => 'Wi-Fi', 'BT' => 'BT Classic', 'BLE' => 'BLE', 'IEEE802154' => 'IEEE 802.15.4', 'EMB_FLASH' => 'Embedded flash (esp_chip_info)', 'EMB_PSRAM' => 'Embedded PSRAM (esp_chip_info)');
 ?>
 <!DOCTYPE html>
 <html>
@@ -44,12 +38,15 @@ $labels = array('WIFI_BGN' => 'Wi-Fi', 'BT' => 'BT Classic', 'BLE' => 'BLE', 'IE
       <code>components/soc/&lt;chip&gt;/include/soc/efuse_defs.h</code> (package IDs),
       and <code>SOC_GPIO_PIN_COUNT</code>.
       Variant names come from esptool master <code>esptool/targets/&lt;chip&gt;.py</code>.
-      CSV: <a href="chips.csv">chips.csv</a>, <a href="chip_variants.csv">chip_variants.csv</a>, <a href="chip_efuse_fields.csv">chip_efuse_fields.csv</a> / SoC caps: <a href="soc.html">soc.html</a> / GPIO pins: <a href="pins.html">pins.html</a>
+      CSV: <a href="chips.csv">chips.csv</a>, <a href="chip_variants.csv">chip_variants.csv</a>, <a href="chip_features.csv">chip_features.csv</a>, <a href="chip_efuse_fields.csv">chip_efuse_fields.csv</a> / SoC caps: <a href="soc.html">soc.html</a> / GPIO pins: <a href="pins.html">pins.html</a>
     </p>
     <p>
       y = always / efuse = depends on eFuse settings / variant = depends on package variant (see below).
       The Wi-Fi flag is <code>CHIP_FEATURE_WIFI_BGN</code> and does not tell the Wi-Fi generation.
       GPIO count is the number of GPIO numbers, not the number of pins led out.
+      <code>esp_chip_info()</code> does not report every in-package memory (e.g. ESP32-S3 PSRAM);
+      the "by eFuse" columns list what esptool detects from eFuse values, with the value name in parentheses
+      (details in <a href="#features">Features</a>).
     </p>
 
     <h2>Chips</h2>
@@ -57,6 +54,8 @@ $labels = array('WIFI_BGN' => 'Wi-Fi', 'BT' => 'BT Classic', 'BLE' => 'BLE', 'IE
       <thead><tr>
         <th>chip</th><th>cores</th><th>GPIO count</th>
 <?php foreach($labels as $label){ echo '        <th>' . h($label) . "</th>\n"; } ?>
+        <th>Embedded flash by eFuse (esptool)</th>
+        <th>Embedded PSRAM by eFuse (esptool)</th>
       </tr></thead>
       <tbody>
 <?php
@@ -65,6 +64,7 @@ foreach($data as $chip => $info){
 	foreach($info['features'] as $v){
 		echo '<td class="v-' . h($v) . '">' . h($v) . '</td>';
 	}
+	echo '<td>' . h($info['flash_by_efuse']) . '</td><td>' . h($info['psram_by_efuse']) . '</td>';
 	echo "</tr>\n";
 }
 ?>
@@ -94,6 +94,26 @@ foreach($variant_names as $v){
       </tbody>
     </table>
 
+    <h2 id="features">Features (esptool)</h2>
+    <p>
+      What esptool's <code>get_chip_features()</code> reports, one row per feature, with the condition that makes it appear.
+      An empty condition means "always". "Embedded Flash 8MB (XMC)" is split into the capacity and a vendor row.
+      This is where in-package flash / PSRAM capacity can be told apart when the package ID is the same
+      (e.g. ESP32-S3R8: <code>psram_cap=1</code>).
+    </p>
+    <table class="tablesorter">
+      <thead><tr>
+        <th class="filter-select filter-exact">chip</th><th>feature</th><th>condition</th>
+      </tr></thead>
+      <tbody>
+<?php
+foreach($esptool_features as $v){
+	echo '        <tr><td>' . h($v[0]) . '</td><td>' . h($v[1]) . '</td><td>' . h($v[2]) . "</td></tr>\n";
+}
+?>
+      </tbody>
+    </table>
+
     <h2 id="efuse-fields">eFuse fields used in the conditions</h2>
     <p>
       Bit positions of the values above, extracted from esptool's read functions and matched against the
@@ -103,7 +123,9 @@ foreach($variant_names as $v){
       or the revision with <code>efuse_hal_chip_revision()</code> (major * 100 + minor);
       on a host PC, <code>espefuse summary</code> prints the same fields.
       Rows marked "non-linear" need the mapping in the note (ESP32 major revision).
-      Every generation run checks, for all bit patterns of these fields, that looking up the name through these two
+      Value names are esptool's read functions (<code>get_flash_cap()</code> &rarr; <code>flash_cap</code>), or the
+      lower-cased ESP-IDF field name where esptool reads the bits directly.
+      Every generation run checks, for all bit patterns of these fields, that looking up the name and the features through these
       tables gives the same result as esptool.
     </p>
     <table class="tablesorter">
