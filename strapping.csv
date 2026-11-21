@@ -1,0 +1,43 @@
+# Strapping pins (manually maintained)
+# ESP-IDF にはストラッピングピンの構造化データが無いため手動で管理する。
+# 出典: 各チップの Datasheet > Boot Configurations (Strapping Pins)
+# confidence: high / medium / low (下書き時点での確度)
+# verified: データシートで確認済みなら確認日 (YYYY-MM-DD) を記入
+# 未登録チップ: esp32h21, esp32h4, esp32s31
+chip,gpio,function,default,confidence,verified,note
+esp32,0,Boot mode,pull-up,high,,Low at reset = download mode
+esp32,2,Boot mode,pull-down,high,,Must be low or floating to enter download mode
+esp32,5,SDIO slave timing,pull-up,high,,
+esp32,12,VDD_SDIO voltage (MTDI),pull-down,high,,High = 1.8V flash; must be low on 3.3V flash modules
+esp32,15,ROM log / SDIO slave timing (MTDO),pull-up,high,,Low = silence ROM boot log on U0TXD
+esp32s2,0,Boot mode,pull-up,high,,Low at reset = download mode
+esp32s2,45,VDD_SPI voltage,pull-down,high,,
+esp32s2,46,Boot mode / ROM log,pull-down,high,,Input only
+esp32s3,0,Boot mode,pull-up,high,,Low at reset = download mode
+esp32s3,3,JTAG signal source,floating,high,,Effective only when selected by eFuse
+esp32s3,45,VDD_SPI voltage,pull-down,high,,
+esp32s3,46,Boot mode / ROM log,pull-down,high,,
+esp32c2,8,Boot mode / ROM log,floating,medium,,Must be high for download mode
+esp32c2,9,Boot mode,pull-up,high,,Low at reset = download mode
+esp32c3,2,Boot mode,floating,high,,Must be high at reset
+esp32c3,8,Boot mode / ROM log,floating,high,,Must be high for download mode
+esp32c3,9,Boot mode,pull-up,high,,Low at reset = download mode
+esp32c6,4,SDIO slave timing (MTMS),floating,medium,,
+esp32c6,5,SDIO slave timing (MTDI),floating,medium,,
+esp32c6,8,Boot mode / ROM log,floating,high,,Must be high for download mode
+esp32c6,9,Boot mode,pull-up,high,,Low at reset = download mode
+esp32c6,15,JTAG signal source,floating,high,,Effective only when selected by eFuse
+esp32h2,8,Boot mode / ROM log,floating,medium,,Must be high for download mode
+esp32h2,9,Boot mode,pull-up,high,,Low at reset = download mode
+esp32h2,25,JTAG signal source,floating,medium,,Effective only when selected by eFuse
+esp32c5,26,Boot mode,,low,,
+esp32c5,27,Boot mode,,low,,
+esp32c5,28,Boot mode,,low,,
+esp32c5,7,JTAG signal source,,low,,
+esp32c61,8,Boot mode / ROM log,,low,,
+esp32c61,9,Boot mode,pull-up,low,,
+esp32p4,34,JTAG signal source,,low,,
+esp32p4,35,Boot mode,,low,,
+esp32p4,36,Boot mode,,low,,
+esp32p4,37,Boot mode,,low,,
+esp32p4,38,Boot mode,,low,,
