@@ -49,7 +49,7 @@
       <span class="tag tag-UART0">UART0</span> download / console
       <span class="tag tag-INPUT-ONLY">INPUT-ONLY</span>
       <span class="tag tag-ADC">ADC</span>
-      &nbsp; Strapping confidence: <span class="conf-low">low</span> / <span class="conf-medium">medium</span> = not yet verified against datasheet
+      &nbsp; Strapping confidence: high = datasheet / <span class="conf-medium">medium</span> = pre-release datasheet / <span class="conf-low">low</span> = no datasheet (esptool docs only)
     </p>
 
     <table id="pins" class="tablesorter">
@@ -66,22 +66,22 @@
         <th>confidence</th>
       </tr></thead>
       <tbody>
-        <tr class="caution"><td>esp32</td><td>0</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH1</td><td>RTC_GPIO11</td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32</td><td>0</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH1</td><td>RTC_GPIO11</td><td></td><td></td><td>Boot mode<br><small>Low at reset (with GPIO2 low) = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="caution"><td>esp32</td><td>1</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td>TXD</td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32</td><td>2</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH2</td><td>RTC_GPIO12</td><td></td><td></td><td>Boot mode<br><small>Must be low or floating to enter download mode</small></td><td>pull-down</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32</td><td>2</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH2</td><td>RTC_GPIO12</td><td></td><td></td><td>Boot mode<br><small>Must be low or floating to enter download mode</small></td><td>pull-down</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="caution"><td>esp32</td><td>3</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td>RXD</td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32</td><td>4</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH0</td><td>RTC_GPIO10</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32</td><td>5</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>SDIO slave timing</td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32</td><td>5</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>SDIO slave timing<br><small>Output edge (with MTDO)</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="avoid"><td>esp32</td><td>6</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32</td><td>7</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32</td><td>8</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32</td><td>9</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32</td><td>10</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32</td><td>11</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32</td><td>12</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-JTAG">JTAG</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH5</td><td>RTC_GPIO15</td><td>JTAG</td><td></td><td>VDD_SDIO voltage (MTDI)<br><small>High = 1.8V flash; must be low on 3.3V flash modules</small></td><td>pull-down</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32</td><td>12</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-JTAG">JTAG</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH5</td><td>RTC_GPIO15</td><td>JTAG</td><td></td><td>VDD_SDIO voltage (MTDI)<br><small>High = 1.8V flash; must be low on 3.3V flash modules; ignored if EFUSE_SDIO_FORCE=1</small></td><td>pull-down</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="caution"><td>esp32</td><td>13</td><td><span class="tag tag-JTAG">JTAG</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH4</td><td>RTC_GPIO14</td><td>JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32</td><td>14</td><td><span class="tag tag-JTAG">JTAG</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH6</td><td>RTC_GPIO16</td><td>JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32</td><td>15</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-JTAG">JTAG</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH3</td><td>RTC_GPIO13</td><td>JTAG</td><td></td><td>ROM log / SDIO slave timing (MTDO)<br><small>Low = silence ROM boot log on U0TXD</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32</td><td>15</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-JTAG">JTAG</span><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH3</td><td>RTC_GPIO13</td><td>JTAG</td><td></td><td>ROM log / SDIO slave timing (MTDO)<br><small>Low = silence ROM boot log on U0TXD</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="avoid"><td>esp32</td><td>16</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32</td><td>17</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32</td><td>18</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -100,7 +100,7 @@
         <tr class=""><td>esp32</td><td>37</td><td><span class="tag tag-INPUT-ONLY">INPUT-ONLY</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>RTC_GPIO1</td><td>GPI</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32</td><td>38</td><td><span class="tag tag-INPUT-ONLY">INPUT-ONLY</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>RTC_GPIO2</td><td>GPI</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32</td><td>39</td><td><span class="tag tag-INPUT-ONLY">INPUT-ONLY</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH3</td><td>RTC_GPIO3</td><td>GPI</td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32s2</td><td>0</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td>RTC_GPIO0</td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32s2</td><td>0</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td>RTC_GPIO0</td><td></td><td></td><td>Boot mode<br><small>Low at reset (with GPIO46 low) = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32s2</td><td>1</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH0</td><td>RTC_GPIO1</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s2</td><td>2</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>RTC_GPIO2</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s2</td><td>3</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>RTC_GPIO3</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -141,12 +141,12 @@
         <tr class="caution"><td>esp32s2</td><td>42</td><td><span class="tag tag-JTAG">JTAG</span></td><td></td><td></td><td>JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32s2</td><td>43</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32s2</td><td>44</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32s2</td><td>45</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>VDD_SPI voltage</td><td>pull-down</td><td class="conf-high">high</td></tr>
-        <tr class="caution"><td>esp32s2</td><td>46</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-INPUT-ONLY">INPUT-ONLY</span></td><td></td><td></td><td>GPI</td><td></td><td>Boot mode / ROM log<br><small>Input only</small></td><td>pull-down</td><td class="conf-high">high</td></tr>
-        <tr class="caution"><td>esp32s3</td><td>0</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td>RTC_GPIO0</td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32s2</td><td>45</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>VDD_SPI voltage<br><small>High = 1.8V; ignored if EFUSE_VDD_SPI_FORCE=1</small></td><td>pull-down</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32s2</td><td>46</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-INPUT-ONLY">INPUT-ONLY</span></td><td></td><td></td><td>GPI</td><td></td><td>Boot mode / ROM log<br><small>Must be low for download mode; input only</small></td><td>pull-down</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32s3</td><td>0</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td>RTC_GPIO0</td><td></td><td></td><td>Boot mode<br><small>Low at reset (with GPIO46 low) = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32s3</td><td>1</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH0</td><td>RTC_GPIO1</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s3</td><td>2</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>RTC_GPIO2</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32s3</td><td>3</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>RTC_GPIO3</td><td></td><td></td><td>JTAG signal source<br><small>Effective only when selected by eFuse</small></td><td>floating</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32s3</td><td>3</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>RTC_GPIO3</td><td></td><td></td><td>JTAG signal source<br><small>Only when EFUSE_STRAP_JTAG_SEL=1; ignored by default</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32s3</td><td>4</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH3</td><td>RTC_GPIO4</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s3</td><td>5</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH4</td><td>RTC_GPIO5</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s3</td><td>6</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH5</td><td>RTC_GPIO6</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -184,8 +184,8 @@
         <tr class=""><td>esp32s3</td><td>42</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32s3</td><td>43</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32s3</td><td>44</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32s3</td><td>45</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>VDD_SPI voltage</td><td>pull-down</td><td class="conf-high">high</td></tr>
-        <tr class="caution"><td>esp32s3</td><td>46</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log</td><td>pull-down</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32s3</td><td>45</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>VDD_SPI voltage<br><small>High = 1.8V; ignored if EFUSE_VDD_SPI_FORCE=1</small></td><td>pull-down</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32s3</td><td>46</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be low for download mode</small></td><td>pull-down</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32s3</td><td>47</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s3</td><td>48</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c2</td><td>0</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH0</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -196,8 +196,8 @@
         <tr class=""><td>esp32c2</td><td>5</td><td></td><td></td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c2</td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c2</td><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c2</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-medium">medium</td></tr>
-        <tr class="caution"><td>esp32c2</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32c2</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c2</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c2</td><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c2</td><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32c2</td><td>12</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -211,14 +211,14 @@
         <tr class="caution"><td>esp32c2</td><td>20</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c3</td><td>0</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH0</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c3</td><td>1</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c3</td><td>2</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td></td><td>RTC</td><td></td><td>Boot mode<br><small>Must be high at reset</small></td><td>floating</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32c3</td><td>2</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td></td><td>RTC</td><td></td><td>Boot mode (nominal)<br><small>Does not select boot mode but must be pulled high to avoid glitches</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c3</td><td>3</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH3</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c3</td><td>4</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH4</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c3</td><td>5</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH0</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c3</td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c3</td><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c3</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-high">high</td></tr>
-        <tr class="caution"><td>esp32c3</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32c3</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c3</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c3</td><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c3</td><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32c3</td><td>12</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -233,12 +233,12 @@
         <tr class="caution"><td>esp32c3</td><td>21</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>0</td><td></td><td></td><td>LP_GPIO0</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>1</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH0</td><td>LP_GPIO1</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32c5</td><td>2</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>LP_GPIO2</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32c5</td><td>3</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>LP_GPIO3</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
+        <tr class="caution"><td>esp32c5</td><td>2</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>LP_GPIO2</td><td></td><td></td><td>Strapping (MTMS; function not described)<br><small>Listed in Table 3-1 but Section 3 gives no function</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c5</td><td>3</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>LP_GPIO3</td><td></td><td></td><td>SDIO slave timing (MTDI)<br><small>With GPIO25</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c5</td><td>4</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH3</td><td>LP_GPIO4</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>5</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH4</td><td>LP_GPIO5</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>6</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH5</td><td>LP_GPIO6</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c5</td><td>7</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source</td><td></td><td class="conf-low">low</td></tr>
+        <tr class="caution"><td>esp32c5</td><td>7</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c5</td><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -256,26 +256,26 @@
         <tr class="avoid"><td>esp32c5</td><td>22</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>23</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c5</td><td>24</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32c5</td><td>25</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c5</td><td>26</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode</td><td></td><td class="conf-low">low</td></tr>
-        <tr class="caution"><td>esp32c5</td><td>27</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode</td><td></td><td class="conf-low">low</td></tr>
-        <tr class="caution"><td>esp32c5</td><td>28</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode</td><td></td><td class="conf-low">low</td></tr>
+        <tr class="caution"><td>esp32c5</td><td>25</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>SDIO slave timing<br><small>With MTDI (GPIO3)</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c5</td><td>26</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Used only when GPIO27=0 and GPIO28=0 (0 = Joint Download Boot 1)</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c5</td><td>27</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>With GPIO28=0: 1 = Joint Download Boot 0</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c5</td><td>28</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode; high = SPI boot</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c6</td><td>0</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH0</td><td>LP_GPIO0</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c6</td><td>1</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>LP_GPIO1</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c6</td><td>2</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>LP_GPIO2</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c6</td><td>3</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH3</td><td>LP_GPIO3</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c6</td><td>4</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH4</td><td>LP_GPIO4</td><td></td><td></td><td>SDIO slave timing (MTMS)</td><td>floating</td><td class="conf-medium">medium</td></tr>
-        <tr class="caution"><td>esp32c6</td><td>5</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH5</td><td>LP_GPIO5</td><td></td><td></td><td>SDIO slave timing (MTDI)</td><td>floating</td><td class="conf-medium">medium</td></tr>
+        <tr class="caution"><td>esp32c6</td><td>4</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH4</td><td>LP_GPIO4</td><td></td><td></td><td>SDIO slave timing (MTMS)<br><small>Input sampling edge</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c6</td><td>5</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH5</td><td>LP_GPIO5</td><td></td><td></td><td>SDIO slave timing (MTDI)<br><small>Output driving edge</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c6</td><td>6</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH6</td><td>LP_GPIO6</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c6</td><td>7</td><td></td><td></td><td>LP_GPIO7</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c6</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-high">high</td></tr>
-        <tr class="caution"><td>esp32c6</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32c6</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode; GPIO8=0 with GPIO9=0 is invalid</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c6</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c6</td><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c6</td><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32c6</td><td>12</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32c6</td><td>13</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c6</td><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c6</td><td>15</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Effective only when selected by eFuse</small></td><td>floating</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32c6</td><td>15</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="caution"><td>esp32c6</td><td>16</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32c6</td><td>17</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c6</td><td>18</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -294,13 +294,13 @@
         <tr class=""><td>esp32c61</td><td>0</td><td></td><td></td><td>LP_GPIO0</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c61</td><td>1</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH0</td><td>LP_GPIO1</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c61</td><td>2</td><td></td><td></td><td>LP_GPIO2</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32c61</td><td>3</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>LP_GPIO3</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32c61</td><td>4</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>LP_GPIO4</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
+        <tr class="caution"><td>esp32c61</td><td>3</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH1</td><td>LP_GPIO3</td><td></td><td></td><td>SDIO slave timing (MTMS)<br><small>Input sampling edge</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c61</td><td>4</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH2</td><td>LP_GPIO4</td><td></td><td></td><td>SDIO slave timing (MTDI)<br><small>Output driving edge</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32c61</td><td>5</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH3</td><td>LP_GPIO5</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32c61</td><td>6</td><td></td><td></td><td>LP_GPIO6</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32c61</td><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32c61</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log</td><td></td><td class="conf-low">low</td></tr>
-        <tr class="caution"><td>esp32c61</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode</td><td>pull-up</td><td class="conf-low">low</td></tr>
+        <tr class="caution"><td>esp32c61</td><td>7</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c61</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32c61</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="caution"><td>esp32c61</td><td>10</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32c61</td><td>11</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32c61</td><td>12</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -329,8 +329,8 @@
         <tr class=""><td>esp32h2</td><td>5</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC1_CH4</td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h2</td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h2</td><td>7</td><td></td><td></td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32h2</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td>RTC</td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-medium">medium</td></tr>
-        <tr class="caution"><td>esp32h2</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td>RTC</td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high</td></tr>
+        <tr class="caution"><td>esp32h2</td><td>8</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td>RTC</td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32h2</td><td>9</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td>RTC</td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32h2</td><td>10</td><td></td><td>ANA_CMPR_CH0 reference voltage</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h2</td><td>11</td><td></td><td>ANA_CMPR_CH0 input (non-inverting)</td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h2</td><td>12</td><td></td><td></td><td></td><td>RTC</td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -346,7 +346,7 @@
         <tr class=""><td>esp32h2</td><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32h2</td><td>23</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32h2</td><td>24</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32h2</td><td>25</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Effective only when selected by eFuse</small></td><td>floating</td><td class="conf-medium">medium</td></tr>
+        <tr class="caution"><td>esp32h2</td><td>25</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default</small></td><td>floating</td><td class="conf-high">high (verified 2026-11-22)</td></tr>
         <tr class="caution"><td>esp32h2</td><td>26</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32h2</td><td>27</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h21</td><td>0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -362,8 +362,8 @@
         <tr class=""><td>esp32h21</td><td>10</td><td></td><td></td><td>LP_GPIO5</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h21</td><td>11</td><td></td><td></td><td>LP_GPIO6</td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h21</td><td>12</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32h21</td><td>13</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32h21</td><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
+        <tr class="caution"><td>esp32h21</td><td>13</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Must be high for download mode; no datasheet</small></td><td></td><td class="conf-low">low</td></tr>
+        <tr class="caution"><td>esp32h21</td><td>14</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode; no datasheet; other strapping pins exist but are unnamed</small></td><td>pull-up</td><td class="conf-low">low</td></tr>
         <tr class="caution"><td>esp32h21</td><td>15</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32h21</td><td>16</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32h21</td><td>17</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -388,8 +388,8 @@
         <tr class="avoid"><td>esp32h4</td><td>10</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32h4</td><td>11</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="avoid"><td>esp32h4</td><td>12</td><td><span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span></td><td></td><td></td><td>SPI0/1</td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32h4</td><td>13</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32h4</td><td>14</td><td><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td></td><td></td><td class="conf-"></td></tr>
+        <tr class="caution"><td>esp32h4</td><td>13</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td>Boot mode<br><small>Doubtful: conflicts with ESP-IDF docs (USB-JTAG); no datasheet</small></td><td></td><td class="conf-low">low</td></tr>
+        <tr class="caution"><td>esp32h4</td><td>14</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-USB-JTAG">USB-JTAG</span></td><td></td><td></td><td>USB-JTAG</td><td></td><td>Boot mode<br><small>Doubtful: conflicts with ESP-IDF docs (USB-JTAG); no datasheet</small></td><td>pull-up</td><td class="conf-low">low</td></tr>
         <tr class=""><td>esp32h4</td><td>15</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h4</td><td>16</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32h4</td><td>17</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -449,11 +449,11 @@
         <tr class=""><td>esp32p4</td><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32p4</td><td>32</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32p4</td><td>33</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class="caution"><td>esp32p4</td><td>34</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source</td><td></td><td class="conf-low">low</td></tr>
-        <tr class="caution"><td>esp32p4</td><td>35</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode</td><td></td><td class="conf-low">low</td></tr>
-        <tr class="caution"><td>esp32p4</td><td>36</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode</td><td></td><td class="conf-low">low</td></tr>
-        <tr class="caution"><td>esp32p4</td><td>37</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td>Boot mode</td><td></td><td class="conf-low">low</td></tr>
-        <tr class="caution"><td>esp32p4</td><td>38</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td>Boot mode</td><td></td><td class="conf-low">low</td></tr>
+        <tr class="caution"><td>esp32p4</td><td>34</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default</small></td><td>floating</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32p4</td><td>35</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset (with GPIO36 high) = download mode</small></td><td>pull-up</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32p4</td><td>36</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode</small></td><td>floating</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32p4</td><td>37</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0TXD</td><td>Boot mode (SPI download; see TRM)<br><small>Don&#039;t care for SPI boot and Joint Download Boot</small></td><td>floating</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32p4</td><td>38</td><td><span class="tag tag-STRAP">STRAP</span><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td></td><td>U0RXD</td><td>Boot mode (SPI download; see TRM)<br><small>Don&#039;t care for SPI boot and Joint Download Boot</small></td><td>floating</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32p4</td><td>39</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32p4</td><td>40</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32p4</td><td>41</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -505,8 +505,8 @@
         <tr class=""><td>esp32s31</td><td>33</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s31</td><td>34</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s31</td><td>35</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32s31</td><td>36</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32s31</td><td>37</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
+        <tr class="caution"><td>esp32s31</td><td>36</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>VDD_SPI voltage<br><small>1 = 3.3V; 0 = 1.8V; ignored if EFUSE_PMU_FLASH_POWER_SEL_EN=1</small></td><td>floating</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32s31</td><td>37</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>JTAG signal source<br><small>Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default</small></td><td>floating</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
         <tr class=""><td>esp32s31</td><td>38</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s31</td><td>39</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class=""><td>esp32s31</td><td>40</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
@@ -528,8 +528,8 @@
         <tr class=""><td>esp32s31</td><td>57</td><td><span class="tag tag-ADC">ADC</span></td><td>ADC2_CH3_P</td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32s31</td><td>58</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td>UART0</td><td>U0TXD</td><td></td><td></td><td class="conf-"></td></tr>
         <tr class="caution"><td>esp32s31</td><td>59</td><td><span class="tag tag-UART0">UART0</span></td><td></td><td></td><td>UART0</td><td>U0RXD</td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32s31</td><td>60</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
-        <tr class=""><td>esp32s31</td><td>61</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="conf-"></td></tr>
+        <tr class="caution"><td>esp32s31</td><td>60</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode / ROM log<br><small>Must be high for download mode; GPIO60=0 with GPIO61=0 is invalid</small></td><td>pull-up</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
+        <tr class="caution"><td>esp32s31</td><td>61</td><td><span class="tag tag-STRAP">STRAP</span></td><td></td><td></td><td></td><td></td><td>Boot mode<br><small>Low at reset = download mode</small></td><td>pull-up</td><td class="conf-medium">medium (verified 2026-11-22)</td></tr>
       </tbody>
     </table>
 
@@ -600,14 +600,12 @@
     </ul>
     <h4 id="notes-esp32h21">esp32h21</h4>
     <ul class="notes">
-      <li><b>Strapping pins are not registered in strapping.csv for this chip.</b></li>
       <li>Strapping pin: Some pins are used as strapping pins. For more information, please refer to ESP32H21 datasheet &gt; Boot Configurations.</li>
       <li>SPI0/1: GPIO19 ~ GPIO25 are usually used for SPI flash and not recommended for other uses.</li>
       <li>USB-JTAG: GPIO17 and GPIO18 are used by USB-JTAG by default. If they are reconfigured to operate as normal GPIOs, USB-JTAG functionality will be disabled.</li>
     </ul>
     <h4 id="notes-esp32h4">esp32h4</h4>
     <ul class="notes">
-      <li><b>Strapping pins are not registered in strapping.csv for this chip.</b></li>
       <li>Strapping pin: Some pins are used as strapping pins. For more information, please refer to ESP32H4 datasheet &gt; Boot Configurations.</li>
       <li>SPI0/1: GPIO6 ~ GPIO12 are usually used for SPI flash and PSRAM. These pins are not recommended for other uses.</li>
       <li>USB-JTAG: GPIO13 and GPIO14 are used by USB-JTAG by default. If they are reconfigured to operate as normal GPIOs, USB-JTAG functionality will be disabled.</li>
@@ -619,7 +617,6 @@
     </ul>
     <h4 id="notes-esp32s31">esp32s31</h4>
     <ul class="notes">
-      <li><b>Strapping pins are not registered in strapping.csv for this chip.</b></li>
       <li>Strapping pin: Some pins are used as strapping pins. For more information, please refer to ESP32S31 datasheet &gt; Boot Configurations.</li>
       <li>SPI0/1: GPIO26 ~ GPIO32 are usually used for SPI flash, they&#039;re not recommended for other uses.</li>
     </ul>

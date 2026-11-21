@@ -54,7 +54,7 @@ function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
       <span class="tag tag-UART0">UART0</span> download / console
       <span class="tag tag-INPUT-ONLY">INPUT-ONLY</span>
       <span class="tag tag-ADC">ADC</span>
-      &nbsp; Strapping confidence: <span class="conf-low">low</span> / <span class="conf-medium">medium</span> = not yet verified against datasheet
+      &nbsp; Strapping confidence: high = datasheet / <span class="conf-medium">medium</span> = pre-release datasheet / <span class="conf-low">low</span> = no datasheet (esptool docs only)
     </p>
 
     <table id="pins" class="tablesorter">

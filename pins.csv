@@ -1,20 +1,20 @@
 chip	gpio	usage	analog	rtc_lp_gpio	comment	uart0	strapping	strapping_default	strapping_confidence	strapping_verified
-esp32	0	STRAP ADC	ADC2_CH1	RTC_GPIO11			Boot mode	pull-up	high	
+esp32	0	STRAP ADC	ADC2_CH1	RTC_GPIO11			Boot mode	pull-up	high	2026-11-22
 esp32	1	UART0			TXD	U0TXD				
-esp32	2	STRAP ADC	ADC2_CH2	RTC_GPIO12			Boot mode	pull-down	high	
+esp32	2	STRAP ADC	ADC2_CH2	RTC_GPIO12			Boot mode	pull-down	high	2026-11-22
 esp32	3	UART0			RXD	U0RXD				
 esp32	4	ADC	ADC2_CH0	RTC_GPIO10						
-esp32	5	STRAP					SDIO slave timing	pull-up	high	
+esp32	5	STRAP					SDIO slave timing	pull-up	high	2026-11-22
 esp32	6	FLASH/PSRAM			SPI0/1					
 esp32	7	FLASH/PSRAM			SPI0/1					
 esp32	8	FLASH/PSRAM			SPI0/1					
 esp32	9	FLASH/PSRAM			SPI0/1					
 esp32	10	FLASH/PSRAM			SPI0/1					
 esp32	11	FLASH/PSRAM			SPI0/1					
-esp32	12	STRAP JTAG ADC	ADC2_CH5	RTC_GPIO15	JTAG		VDD_SDIO voltage (MTDI)	pull-down	high	
+esp32	12	STRAP JTAG ADC	ADC2_CH5	RTC_GPIO15	JTAG		VDD_SDIO voltage (MTDI)	pull-down	high	2026-11-22
 esp32	13	JTAG ADC	ADC2_CH4	RTC_GPIO14	JTAG					
 esp32	14	JTAG ADC	ADC2_CH6	RTC_GPIO16	JTAG					
-esp32	15	STRAP JTAG ADC	ADC2_CH3	RTC_GPIO13	JTAG		ROM log / SDIO slave timing (MTDO)	pull-up	high	
+esp32	15	STRAP JTAG ADC	ADC2_CH3	RTC_GPIO13	JTAG		ROM log / SDIO slave timing (MTDO)	pull-up	high	2026-11-22
 esp32	16	FLASH/PSRAM			SPI0/1					
 esp32	17	FLASH/PSRAM			SPI0/1					
 esp32	18									
@@ -33,7 +33,7 @@ esp32	36	INPUT-ONLY ADC	ADC1_CH0	RTC_GPIO0	GPI
 esp32	37	INPUT-ONLY ADC	ADC1_CH1	RTC_GPIO1	GPI					
 esp32	38	INPUT-ONLY ADC	ADC1_CH2	RTC_GPIO2	GPI					
 esp32	39	INPUT-ONLY ADC	ADC1_CH3	RTC_GPIO3	GPI					
-esp32s2	0	STRAP		RTC_GPIO0			Boot mode	pull-up	high	
+esp32s2	0	STRAP		RTC_GPIO0			Boot mode	pull-up	high	2026-11-22
 esp32s2	1	ADC	ADC1_CH0	RTC_GPIO1						
 esp32s2	2	ADC	ADC1_CH1	RTC_GPIO2						
 esp32s2	3	ADC	ADC1_CH2	RTC_GPIO3						
@@ -74,12 +74,12 @@ esp32s2	41	JTAG			JTAG
 esp32s2	42	JTAG			JTAG					
 esp32s2	43	UART0				U0TXD				
 esp32s2	44	UART0				U0RXD				
-esp32s2	45	STRAP					VDD_SPI voltage	pull-down	high	
-esp32s2	46	STRAP INPUT-ONLY			GPI		Boot mode / ROM log	pull-down	high	
-esp32s3	0	STRAP		RTC_GPIO0			Boot mode	pull-up	high	
+esp32s2	45	STRAP					VDD_SPI voltage	pull-down	high	2026-11-22
+esp32s2	46	STRAP INPUT-ONLY			GPI		Boot mode / ROM log	pull-down	high	2026-11-22
+esp32s3	0	STRAP		RTC_GPIO0			Boot mode	pull-up	high	2026-11-22
 esp32s3	1	ADC	ADC1_CH0	RTC_GPIO1						
 esp32s3	2	ADC	ADC1_CH1	RTC_GPIO2						
-esp32s3	3	STRAP ADC	ADC1_CH2	RTC_GPIO3			JTAG signal source	floating	high	
+esp32s3	3	STRAP ADC	ADC1_CH2	RTC_GPIO3			JTAG signal source	floating	high	2026-11-22
 esp32s3	4	ADC	ADC1_CH3	RTC_GPIO4						
 esp32s3	5	ADC	ADC1_CH4	RTC_GPIO5						
 esp32s3	6	ADC	ADC1_CH5	RTC_GPIO6						
@@ -117,8 +117,8 @@ esp32s3	41
 esp32s3	42									
 esp32s3	43	UART0				U0TXD				
 esp32s3	44	UART0				U0RXD				
-esp32s3	45	STRAP					VDD_SPI voltage	pull-down	high	
-esp32s3	46	STRAP					Boot mode / ROM log	pull-down	high	
+esp32s3	45	STRAP					VDD_SPI voltage	pull-down	high	2026-11-22
+esp32s3	46	STRAP					Boot mode / ROM log	pull-down	high	2026-11-22
 esp32s3	47									
 esp32s3	48									
 esp32c2	0	ADC	ADC1_CH0		RTC					
@@ -129,8 +129,8 @@ esp32c2	4	ADC	ADC1_CH4		RTC
 esp32c2	5				RTC					
 esp32c2	6									
 esp32c2	7									
-esp32c2	8	STRAP					Boot mode / ROM log	floating	medium	
-esp32c2	9	STRAP					Boot mode	pull-up	high	
+esp32c2	8	STRAP					Boot mode / ROM log	floating	high	2026-11-22
+esp32c2	9	STRAP					Boot mode	pull-up	high	2026-11-22
 esp32c2	10									
 esp32c2	11									
 esp32c2	12	FLASH/PSRAM			SPI0/1					
@@ -144,14 +144,14 @@ esp32c2	19	UART0				U0RXD
 esp32c2	20	UART0				U0TXD				
 esp32c3	0	ADC	ADC1_CH0		RTC					
 esp32c3	1	ADC	ADC1_CH1		RTC					
-esp32c3	2	STRAP ADC	ADC1_CH2		RTC		Boot mode	floating	high	
+esp32c3	2	STRAP ADC	ADC1_CH2		RTC		Boot mode (nominal)	floating	high	2026-11-22
 esp32c3	3	ADC	ADC1_CH3		RTC					
 esp32c3	4	ADC	ADC1_CH4		RTC					
 esp32c3	5	ADC	ADC2_CH0		RTC					
 esp32c3	6									
 esp32c3	7									
-esp32c3	8	STRAP					Boot mode / ROM log	floating	high	
-esp32c3	9	STRAP					Boot mode	pull-up	high	
+esp32c3	8	STRAP					Boot mode / ROM log	floating	high	2026-11-22
+esp32c3	9	STRAP					Boot mode	pull-up	high	2026-11-22
 esp32c3	10									
 esp32c3	11									
 esp32c3	12	FLASH/PSRAM			SPI0/1					
@@ -166,12 +166,12 @@ esp32c3	20	UART0				U0RXD
 esp32c3	21	UART0				U0TXD				
 esp32c5	0			LP_GPIO0						
 esp32c5	1	ADC	ADC1_CH0	LP_GPIO1						
-esp32c5	2	ADC	ADC1_CH1	LP_GPIO2						
-esp32c5	3	ADC	ADC1_CH2	LP_GPIO3						
+esp32c5	2	STRAP ADC	ADC1_CH1	LP_GPIO2			Strapping (MTMS; function not described)	floating	high	2026-11-22
+esp32c5	3	STRAP ADC	ADC1_CH2	LP_GPIO3			SDIO slave timing (MTDI)	floating	high	2026-11-22
 esp32c5	4	ADC	ADC1_CH3	LP_GPIO4						
 esp32c5	5	ADC	ADC1_CH4	LP_GPIO5						
 esp32c5	6	ADC	ADC1_CH5	LP_GPIO6						
-esp32c5	7	STRAP					JTAG signal source		low	
+esp32c5	7	STRAP					JTAG signal source	floating	high	2026-11-22
 esp32c5	8									
 esp32c5	9									
 esp32c5	10									
@@ -189,26 +189,26 @@ esp32c5	21	FLASH/PSRAM			SPI0/1
 esp32c5	22	FLASH/PSRAM			SPI0/1					
 esp32c5	23									
 esp32c5	24									
-esp32c5	25									
-esp32c5	26	STRAP					Boot mode		low	
-esp32c5	27	STRAP					Boot mode		low	
-esp32c5	28	STRAP					Boot mode		low	
+esp32c5	25	STRAP					SDIO slave timing	floating	high	2026-11-22
+esp32c5	26	STRAP					Boot mode	floating	high	2026-11-22
+esp32c5	27	STRAP					Boot mode / ROM log	pull-up	high	2026-11-22
+esp32c5	28	STRAP					Boot mode	pull-up	high	2026-11-22
 esp32c6	0	ADC	ADC1_CH0	LP_GPIO0						
 esp32c6	1	ADC	ADC1_CH1	LP_GPIO1						
 esp32c6	2	ADC	ADC1_CH2	LP_GPIO2						
 esp32c6	3	ADC	ADC1_CH3	LP_GPIO3						
-esp32c6	4	STRAP ADC	ADC1_CH4	LP_GPIO4			SDIO slave timing (MTMS)	floating	medium	
-esp32c6	5	STRAP ADC	ADC1_CH5	LP_GPIO5			SDIO slave timing (MTDI)	floating	medium	
+esp32c6	4	STRAP ADC	ADC1_CH4	LP_GPIO4			SDIO slave timing (MTMS)	floating	high	2026-11-22
+esp32c6	5	STRAP ADC	ADC1_CH5	LP_GPIO5			SDIO slave timing (MTDI)	floating	high	2026-11-22
 esp32c6	6	ADC	ADC1_CH6	LP_GPIO6						
 esp32c6	7			LP_GPIO7						
-esp32c6	8	STRAP					Boot mode / ROM log	floating	high	
-esp32c6	9	STRAP					Boot mode	pull-up	high	
+esp32c6	8	STRAP					Boot mode / ROM log	floating	high	2026-11-22
+esp32c6	9	STRAP					Boot mode	pull-up	high	2026-11-22
 esp32c6	10									
 esp32c6	11									
 esp32c6	12	USB-JTAG			USB-JTAG					
 esp32c6	13	USB-JTAG			USB-JTAG					
 esp32c6	14									
-esp32c6	15	STRAP					JTAG signal source	floating	high	
+esp32c6	15	STRAP					JTAG signal source	floating	high	2026-11-22
 esp32c6	16	UART0				U0TXD				
 esp32c6	17	UART0				U0RXD				
 esp32c6	18									
@@ -227,13 +227,13 @@ esp32c6	30	FLASH/PSRAM			SPI0/1
 esp32c61	0			LP_GPIO0						
 esp32c61	1	ADC	ADC1_CH0	LP_GPIO1						
 esp32c61	2			LP_GPIO2						
-esp32c61	3	ADC	ADC1_CH1	LP_GPIO3						
-esp32c61	4	ADC	ADC1_CH2	LP_GPIO4						
+esp32c61	3	STRAP ADC	ADC1_CH1	LP_GPIO3			SDIO slave timing (MTMS)	floating	high	2026-11-22
+esp32c61	4	STRAP ADC	ADC1_CH2	LP_GPIO4			SDIO slave timing (MTDI)	floating	high	2026-11-22
 esp32c61	5	ADC	ADC1_CH3	LP_GPIO5						
 esp32c61	6			LP_GPIO6						
-esp32c61	7									
-esp32c61	8	STRAP					Boot mode / ROM log		low	
-esp32c61	9	STRAP					Boot mode	pull-up	low	
+esp32c61	7	STRAP					JTAG signal source	floating	high	2026-11-22
+esp32c61	8	STRAP					Boot mode / ROM log	floating	high	2026-11-22
+esp32c61	9	STRAP					Boot mode	pull-up	high	2026-11-22
 esp32c61	10	UART0				U0RXD				
 esp32c61	11	UART0				U0TXD				
 esp32c61	12	USB-JTAG			USB-JTAG					
@@ -262,8 +262,8 @@ esp32h2	4	ADC	ADC1_CH3
 esp32h2	5	ADC	ADC1_CH4							
 esp32h2	6									
 esp32h2	7				RTC					
-esp32h2	8	STRAP			RTC		Boot mode / ROM log	floating	medium	
-esp32h2	9	STRAP			RTC		Boot mode	pull-up	high	
+esp32h2	8	STRAP			RTC		Boot mode / ROM log	floating	high	2026-11-22
+esp32h2	9	STRAP			RTC		Boot mode	pull-up	high	2026-11-22
 esp32h2	10		ANA_CMPR_CH0 reference voltage		RTC					
 esp32h2	11		ANA_CMPR_CH0 input (non-inverting)		RTC					
 esp32h2	12				RTC					
@@ -279,7 +279,7 @@ esp32h2	21	FLASH/PSRAM			SPI0/1
 esp32h2	22									
 esp32h2	23	UART0				U0RXD				
 esp32h2	24	UART0				U0TXD				
-esp32h2	25	STRAP					JTAG signal source	floating	medium	
+esp32h2	25	STRAP					JTAG signal source	floating	high	2026-11-22
 esp32h2	26	USB-JTAG			USB-JTAG					
 esp32h2	27	USB-JTAG			USB-JTAG					
 esp32h21	0									
@@ -295,8 +295,8 @@ esp32h21	9			LP_GPIO4
 esp32h21	10			LP_GPIO5						
 esp32h21	11			LP_GPIO6						
 esp32h21	12									
-esp32h21	13									
-esp32h21	14									
+esp32h21	13	STRAP					Boot mode		low	
+esp32h21	14	STRAP					Boot mode	pull-up	low	
 esp32h21	15	UART0				U0RXD				
 esp32h21	16	UART0				U0TXD				
 esp32h21	17	USB-JTAG			USB-JTAG					
@@ -321,8 +321,8 @@ esp32h4	9	FLASH/PSRAM			SPI0/1
 esp32h4	10	FLASH/PSRAM			SPI0/1					
 esp32h4	11	FLASH/PSRAM			SPI0/1					
 esp32h4	12	FLASH/PSRAM			SPI0/1					
-esp32h4	13	USB-JTAG			USB-JTAG					
-esp32h4	14	USB-JTAG			USB-JTAG					
+esp32h4	13	STRAP USB-JTAG			USB-JTAG		Boot mode		low	
+esp32h4	14	STRAP USB-JTAG			USB-JTAG		Boot mode	pull-up	low	
 esp32h4	15									
 esp32h4	16									
 esp32h4	17									
@@ -382,11 +382,11 @@ esp32p4	30
 esp32p4	31									
 esp32p4	32									
 esp32p4	33									
-esp32p4	34	STRAP					JTAG signal source		low	
-esp32p4	35	STRAP					Boot mode		low	
-esp32p4	36	STRAP					Boot mode		low	
-esp32p4	37	STRAP UART0				U0TXD	Boot mode		low	
-esp32p4	38	STRAP UART0				U0RXD	Boot mode		low	
+esp32p4	34	STRAP					JTAG signal source	floating	medium	2026-11-22
+esp32p4	35	STRAP					Boot mode	pull-up	medium	2026-11-22
+esp32p4	36	STRAP					Boot mode / ROM log	floating	medium	2026-11-22
+esp32p4	37	STRAP UART0				U0TXD	Boot mode (SPI download; see TRM)	floating	medium	2026-11-22
+esp32p4	38	STRAP UART0				U0RXD	Boot mode (SPI download; see TRM)	floating	medium	2026-11-22
 esp32p4	39									
 esp32p4	40									
 esp32p4	41									
@@ -438,8 +438,8 @@ esp32s31	32	FLASH/PSRAM			SPI0/1
 esp32s31	33									
 esp32s31	34									
 esp32s31	35									
-esp32s31	36									
-esp32s31	37									
+esp32s31	36	STRAP					VDD_SPI voltage	floating	medium	2026-11-22
+esp32s31	37	STRAP					JTAG signal source	floating	medium	2026-11-22
 esp32s31	38									
 esp32s31	39									
 esp32s31	40									
@@ -461,5 +461,5 @@ esp32s31	56	ADC	ADC2_CH3_N
 esp32s31	57	ADC	ADC2_CH3_P							
 esp32s31	58	UART0			UART0	U0TXD				
 esp32s31	59	UART0			UART0	U0RXD				
-esp32s31	60									
-esp32s31	61									
+esp32s31	60	STRAP					Boot mode / ROM log	pull-up	medium	2026-11-22
+esp32s31	61	STRAP					Boot mode	pull-up	medium	2026-11-22

@@ -1,43 +1,58 @@
 # Strapping pins (manually maintained)
 # ESP-IDF にはストラッピングピンの構造化データが無いため手動で管理する。
-# 出典: 各チップの Datasheet > Boot Configurations (Strapping Pins)
-# confidence: high / medium / low (下書き時点での確度)
-# verified: データシートで確認済みなら確認日 (YYYY-MM-DD) を記入
-# 未登録チップ: esp32h21, esp32h4, esp32s31
-chip,gpio,function,default,confidence,verified,note
-esp32,0,Boot mode,pull-up,high,,Low at reset = download mode
-esp32,2,Boot mode,pull-down,high,,Must be low or floating to enter download mode
-esp32,5,SDIO slave timing,pull-up,high,,
-esp32,12,VDD_SDIO voltage (MTDI),pull-down,high,,High = 1.8V flash; must be low on 3.3V flash modules
-esp32,15,ROM log / SDIO slave timing (MTDO),pull-up,high,,Low = silence ROM boot log on U0TXD
-esp32s2,0,Boot mode,pull-up,high,,Low at reset = download mode
-esp32s2,45,VDD_SPI voltage,pull-down,high,,
-esp32s2,46,Boot mode / ROM log,pull-down,high,,Input only
-esp32s3,0,Boot mode,pull-up,high,,Low at reset = download mode
-esp32s3,3,JTAG signal source,floating,high,,Effective only when selected by eFuse
-esp32s3,45,VDD_SPI voltage,pull-down,high,,
-esp32s3,46,Boot mode / ROM log,pull-down,high,,
-esp32c2,8,Boot mode / ROM log,floating,medium,,Must be high for download mode
-esp32c2,9,Boot mode,pull-up,high,,Low at reset = download mode
-esp32c3,2,Boot mode,floating,high,,Must be high at reset
-esp32c3,8,Boot mode / ROM log,floating,high,,Must be high for download mode
-esp32c3,9,Boot mode,pull-up,high,,Low at reset = download mode
-esp32c6,4,SDIO slave timing (MTMS),floating,medium,,
-esp32c6,5,SDIO slave timing (MTDI),floating,medium,,
-esp32c6,8,Boot mode / ROM log,floating,high,,Must be high for download mode
-esp32c6,9,Boot mode,pull-up,high,,Low at reset = download mode
-esp32c6,15,JTAG signal source,floating,high,,Effective only when selected by eFuse
-esp32h2,8,Boot mode / ROM log,floating,medium,,Must be high for download mode
-esp32h2,9,Boot mode,pull-up,high,,Low at reset = download mode
-esp32h2,25,JTAG signal source,floating,medium,,Effective only when selected by eFuse
-esp32c5,26,Boot mode,,low,,
-esp32c5,27,Boot mode,,low,,
-esp32c5,28,Boot mode,,low,,
-esp32c5,7,JTAG signal source,,low,,
-esp32c61,8,Boot mode / ROM log,,low,,
-esp32c61,9,Boot mode,pull-up,low,,
-esp32p4,34,JTAG signal source,,low,,
-esp32p4,35,Boot mode,,low,,
-esp32p4,36,Boot mode,,low,,
-esp32p4,37,Boot mode,,low,,
-esp32p4,38,Boot mode,,low,,
+# 出典: 各チップの Datasheet > Boot Configurations (Table 3-1 Default Configuration of Strapping Pins など)
+#   https://documentation.espressif.com/<chip>_datasheet_en.pdf  (ESP32-C2 は esp8684_datasheet_en.pdf)
+# confidence: high = 正式版データシートで確認 / medium = プレリリース版データシートで確認 / low = データシート無し (esptool docs のみ)
+# verified: データシートで確認した日 (YYYY-MM-DD)
+# esp32h21 / esp32h4: 2026-11 時点で公開データシートが無い。esptool docs のブートモードピンのみ。
+chip,gpio,function,default,confidence,verified,note,source
+esp32,0,Boot mode,pull-up,high,2026-11-22,Low at reset (with GPIO2 low) = download mode,ESP32 Datasheet v5.3 Table 3-1/3-3
+esp32,2,Boot mode,pull-down,high,2026-11-22,Must be low or floating to enter download mode,ESP32 Datasheet v5.3 Table 3-1/3-3
+esp32,5,SDIO slave timing,pull-up,high,2026-11-22,Output edge (with MTDO),ESP32 Datasheet v5.3 Table 3-1/3-5
+esp32,12,VDD_SDIO voltage (MTDI),pull-down,high,2026-11-22,High = 1.8V flash; must be low on 3.3V flash modules; ignored if EFUSE_SDIO_FORCE=1,ESP32 Datasheet v5.3 Table 3-1 / 3.2
+esp32,15,ROM log / SDIO slave timing (MTDO),pull-up,high,2026-11-22,Low = silence ROM boot log on U0TXD,ESP32 Datasheet v5.3 Table 3-1/3-4/3-5
+esp32s2,0,Boot mode,pull-up,high,2026-11-22,Low at reset (with GPIO46 low) = download mode,ESP32-S2 Datasheet v1.9 Table 3-1/3-3
+esp32s2,45,VDD_SPI voltage,pull-down,high,2026-11-22,High = 1.8V; ignored if EFUSE_VDD_SPI_FORCE=1,ESP32-S2 Datasheet v1.9 Table 3-1/3-4
+esp32s2,46,Boot mode / ROM log,pull-down,high,2026-11-22,Must be low for download mode; input only,ESP32-S2 Datasheet v1.9 Table 3-1/3-3/3-5
+esp32s3,0,Boot mode,pull-up,high,2026-11-22,Low at reset (with GPIO46 low) = download mode,ESP32-S3 Datasheet v2.2 Table 3-1/3-3
+esp32s3,3,JTAG signal source,floating,high,2026-11-22,Only when EFUSE_STRAP_JTAG_SEL=1; ignored by default,ESP32-S3 Datasheet v2.2 Table 3-1/3-5
+esp32s3,45,VDD_SPI voltage,pull-down,high,2026-11-22,High = 1.8V; ignored if EFUSE_VDD_SPI_FORCE=1,ESP32-S3 Datasheet v2.2 Table 3-1/3-4
+esp32s3,46,Boot mode / ROM log,pull-down,high,2026-11-22,Must be low for download mode,ESP32-S3 Datasheet v2.2 Table 3-1/3-3
+esp32c2,8,Boot mode / ROM log,floating,high,2026-11-22,Must be high for download mode,ESP8684 Datasheet v2.3 Table 10/12/13
+esp32c2,9,Boot mode,pull-up,high,2026-11-22,Low at reset = download mode,ESP8684 Datasheet v2.3 Table 10/12
+esp32c3,2,Boot mode (nominal),floating,high,2026-11-22,Does not select boot mode but must be pulled high to avoid glitches,ESP32-C3 Datasheet v2.5 Table 3-1/3-3
+esp32c3,8,Boot mode / ROM log,floating,high,2026-11-22,Must be high for download mode,ESP32-C3 Datasheet v2.5 Table 3-1/3-3/3-4
+esp32c3,9,Boot mode,pull-up,high,2026-11-22,Low at reset = download mode,ESP32-C3 Datasheet v2.5 Table 3-1/3-3
+esp32c6,4,SDIO slave timing (MTMS),floating,high,2026-11-22,Input sampling edge,ESP32-C6 Datasheet v1.6 Table 3-1/3-4
+esp32c6,5,SDIO slave timing (MTDI),floating,high,2026-11-22,Output driving edge,ESP32-C6 Datasheet v1.6 Table 3-1/3-4
+esp32c6,8,Boot mode / ROM log,floating,high,2026-11-22,Must be high for download mode; GPIO8=0 with GPIO9=0 is invalid,ESP32-C6 Datasheet v1.6 Table 3-1/3-3/3-5
+esp32c6,9,Boot mode,pull-up,high,2026-11-22,Low at reset = download mode,ESP32-C6 Datasheet v1.6 Table 3-1/3-3
+esp32c6,15,JTAG signal source,floating,high,2026-11-22,Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default,ESP32-C6 Datasheet v1.6 Table 3-1/3-7
+esp32c5,2,Strapping (MTMS; function not described),floating,high,2026-11-22,Listed in Table 3-1 but Section 3 gives no function,ESP32-C5 Datasheet v1.5 Table 3-1
+esp32c5,3,SDIO slave timing (MTDI),floating,high,2026-11-22,With GPIO25,ESP32-C5 Datasheet v1.5 Table 3-1/3-4
+esp32c5,7,JTAG signal source,floating,high,2026-11-22,Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default,ESP32-C5 Datasheet v1.5 Table 3-1/3-7
+esp32c5,25,SDIO slave timing,floating,high,2026-11-22,With MTDI (GPIO3),ESP32-C5 Datasheet v1.5 Table 3-1/3-4
+esp32c5,26,Boot mode,floating,high,2026-11-22,Used only when GPIO27=0 and GPIO28=0 (0 = Joint Download Boot 1),ESP32-C5 Datasheet v1.5 Table 3-1/3-3
+esp32c5,27,Boot mode / ROM log,pull-up,high,2026-11-22,With GPIO28=0: 1 = Joint Download Boot 0,ESP32-C5 Datasheet v1.5 Table 3-1/3-3/3-5
+esp32c5,28,Boot mode,pull-up,high,2026-11-22,Low at reset = download mode; high = SPI boot,ESP32-C5 Datasheet v1.5 Table 3-1/3-3
+esp32c61,3,SDIO slave timing (MTMS),floating,high,2026-11-22,Input sampling edge,ESP32-C61 Datasheet v1.1 Table 3-1/3-4
+esp32c61,4,SDIO slave timing (MTDI),floating,high,2026-11-22,Output driving edge,ESP32-C61 Datasheet v1.1 Table 3-1/3-4
+esp32c61,7,JTAG signal source,floating,high,2026-11-22,Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default,ESP32-C61 Datasheet v1.1 Table 3-1/3-7
+esp32c61,8,Boot mode / ROM log,floating,high,2026-11-22,Must be high for download mode,ESP32-C61 Datasheet v1.1 Table 3-1/3-3/3-5
+esp32c61,9,Boot mode,pull-up,high,2026-11-22,Low at reset = download mode,ESP32-C61 Datasheet v1.1 Table 3-1/3-3
+esp32h2,8,Boot mode / ROM log,floating,high,2026-11-22,Must be high for download mode,ESP32-H2 Datasheet v1.3 Table 3-1/3-3/3-4
+esp32h2,9,Boot mode,pull-up,high,2026-11-22,Low at reset = download mode,ESP32-H2 Datasheet v1.3 Table 3-1/3-3
+esp32h2,25,JTAG signal source,floating,high,2026-11-22,Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default,ESP32-H2 Datasheet v1.3 Table 3-1/3-6
+esp32p4,34,JTAG signal source,floating,medium,2026-11-22,Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default,ESP32-P4 Datasheet v0.7 (pre-release) Table 3-1/3-7
+esp32p4,35,Boot mode,pull-up,medium,2026-11-22,Low at reset (with GPIO36 high) = download mode,ESP32-P4 Datasheet v0.7 (pre-release) Table 3-1/3-3
+esp32p4,36,Boot mode / ROM log,floating,medium,2026-11-22,Must be high for download mode,ESP32-P4 Datasheet v0.7 (pre-release) Table 3-1/3-3/3-5
+esp32p4,37,Boot mode (SPI download; see TRM),floating,medium,2026-11-22,Don't care for SPI boot and Joint Download Boot,ESP32-P4 Datasheet v0.7 (pre-release) Table 3-1/3-3
+esp32p4,38,Boot mode (SPI download; see TRM),floating,medium,2026-11-22,Don't care for SPI boot and Joint Download Boot,ESP32-P4 Datasheet v0.7 (pre-release) Table 3-1/3-3
+esp32s31,36,VDD_SPI voltage,floating,medium,2026-11-22,1 = 3.3V; 0 = 1.8V; ignored if EFUSE_PMU_FLASH_POWER_SEL_EN=1,ESP32-S31 Datasheet v0.6 (pre-release) Table 3-1/3-4
+esp32s31,37,JTAG signal source,floating,medium,2026-11-22,Only when EFUSE_JTAG_SEL_ENABLE=1; ignored by default,ESP32-S31 Datasheet v0.6 (pre-release) Table 3-1/3-7
+esp32s31,60,Boot mode / ROM log,pull-up,medium,2026-11-22,Must be high for download mode; GPIO60=0 with GPIO61=0 is invalid,ESP32-S31 Datasheet v0.6 (pre-release) Table 3-1/3-3/3-5
+esp32s31,61,Boot mode,pull-up,medium,2026-11-22,Low at reset = download mode,ESP32-S31 Datasheet v0.6 (pre-release) Table 3-1/3-3
+esp32h21,13,Boot mode,,low,,Must be high for download mode; no datasheet,esptool docs boot-mode-selection (esp32h21)
+esp32h21,14,Boot mode,pull-up,low,,Low at reset = download mode; no datasheet; other strapping pins exist but are unnamed,esptool docs boot-mode-selection (esp32h21)
+esp32h4,13,Boot mode,,low,,Doubtful: conflicts with ESP-IDF docs (USB-JTAG); no datasheet,esptool docs boot-mode-selection (esp32h4)
+esp32h4,14,Boot mode,pull-up,low,,Doubtful: conflicts with ESP-IDF docs (USB-JTAG); no datasheet,esptool docs boot-mode-selection (esp32h4)
