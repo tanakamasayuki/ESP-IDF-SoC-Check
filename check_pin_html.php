@@ -18,7 +18,7 @@ function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
       .tag { display: inline-block; padding: 0 6px; margin: 1px; border-radius: 3px; font-size: 85%; white-space: nowrap; }
       .tag-STRAP { background: #ffe08a; }
       .tag-FLASH-PSRAM { background: #f5a3a3; }
-      .tag-JTAG, .tag-USB-JTAG { background: #b9d7f7; }
+      .tag-JTAG, .tag-USB-JTAG, .tag-USB { background: #b9d7f7; }
       .tag-UART0 { background: #c9e9c2; }
       .tag-INPUT-ONLY { background: #ddd; }
       .tag-ADC { background: #e3d2f5; }
@@ -44,13 +44,15 @@ function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
     <p>
       Source: ESP-IDF master <code>docs/en/api-reference/peripherals/gpio/&lt;chip&gt;.inc</code>,
       <code>components/soc/&lt;chip&gt;/include/soc/uart_pins.h</code>,
+      <code>components/soc/&lt;chip&gt;/register/**/io_mux_reg.h</code> (USB PHY),
       and manually maintained <a href="strapping.csv">strapping.csv</a> (from datasheets).
-      CSV: <a href="pins.csv">pins.csv</a> / SoC caps: <a href="soc.html">soc.html</a>
+      CSV: <a href="pins.csv">pins.csv</a> / SoC caps: <a href="soc.html">soc.html</a> / Chips: <a href="chips.html">chips.html</a>
     </p>
     <p>
       <span class="tag tag-FLASH-PSRAM">FLASH/PSRAM</span> SPI0/1 (avoid)
       <span class="tag tag-STRAP">STRAP</span> strapping pin
       <span class="tag tag-JTAG">JTAG</span> <span class="tag tag-USB-JTAG">USB-JTAG</span> debug
+      <span class="tag tag-USB">USB</span> USB PHY D+/D-
       <span class="tag tag-UART0">UART0</span> download / console
       <span class="tag tag-INPUT-ONLY">INPUT-ONLY</span>
       <span class="tag tag-ADC">ADC</span>
@@ -67,6 +69,7 @@ function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
         <th>RTC / LP GPIO</th>
         <th>comment (docs)</th>
         <th>UART0</th>
+        <th>USB</th>
         <th>strapping</th>
         <th>default</th>
         <th>confidence</th>
@@ -78,7 +81,7 @@ foreach($data as $chip => $info){
 		$usage = $item['usage'];
 		$class = '';
 		if(in_array('FLASH/PSRAM', $usage)) $class = 'avoid';
-		elseif(array_intersect(array('STRAP', 'JTAG', 'USB-JTAG', 'UART0'), $usage)) $class = 'caution';
+		elseif(array_intersect(array('STRAP', 'JTAG', 'USB-JTAG', 'USB', 'UART0'), $usage)) $class = 'caution';
 		$tags = '';
 		foreach($usage as $t){
 			$tags .= '<span class="tag tag-' . str_replace('/', '-', $t) . '">' . h($t) . '</span>';
@@ -95,6 +98,7 @@ foreach($data as $chip => $info){
 		echo '<td>' . h($item['rtc']) . '</td>';
 		echo '<td>' . h($item['comment']) . '</td>';
 		echo '<td>' . h($item['uart0']) . '</td>';
+		echo '<td>' . h($item['usb']) . '</td>';
 		echo '<td>' . $strap . '</td>';
 		echo '<td>' . h($item['strapping_default']) . '</td>';
 		echo '<td class="conf-' . h($item['strapping_confidence']) . '">' . h($conf) . '</td>';

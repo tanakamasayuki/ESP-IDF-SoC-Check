@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>ESP32 Chip Table</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tablesorter/2.31.0/js/jquery.tablesorter.combined.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.tablesorter/2.31.0/css/theme.default.min.css">
+    <style>
+      body { padding: 16px; }
+      table.tablesorter { width: auto; }
+      td.v-y { background-color: #d9f0d3 !important; }
+      td.v-efuse, td.v-variant { background-color: #fff3c4 !important; }
+    </style>
+    <script>
+    $(document).ready(function() {
+      $('table').tablesorter({ widthFixed: false, widgets: ['filter', 'stickyHeaders'] });
+    });
+    </script>
+  </head>
+
+  <body>
+    <h1>ESP32 Chip Table</h1>
+    <p>
+      Source: ESP-IDF master <code>components/esp_hw_support/port/&lt;chip&gt;/chip_info.c</code> (what <code>esp_chip_info()</code> reports),
+      <code>components/soc/&lt;chip&gt;/include/soc/efuse_defs.h</code> (package IDs),
+      and <code>SOC_GPIO_PIN_COUNT</code>.
+      Variant names come from esptool master <code>esptool/targets/&lt;chip&gt;.py</code>.
+      CSV: <a href="chips.csv">chips.csv</a>, <a href="chip_variants.csv">chip_variants.csv</a>, <a href="chip_efuse_fields.csv">chip_efuse_fields.csv</a> / SoC caps: <a href="soc.html">soc.html</a> / GPIO pins: <a href="pins.html">pins.html</a>
+    </p>
+    <p>
+      y = always / efuse = depends on eFuse settings / variant = depends on package variant (see below).
+      The Wi-Fi flag is <code>CHIP_FEATURE_WIFI_BGN</code> and does not tell the Wi-Fi generation.
+      GPIO count is the number of GPIO numbers, not the number of pins led out.
+    </p>
+
+    <h2>Chips</h2>
+    <table class="tablesorter">
+      <thead><tr>
+        <th>chip</th><th>cores</th><th>GPIO count</th>
+        <th>Wi-Fi</th>
+        <th>BT Classic</th>
+        <th>BLE</th>
+        <th>IEEE 802.15.4</th>
+        <th>Embedded flash</th>
+        <th>Embedded PSRAM</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>esp32</td><td>1/2</td><td>40</td><td class="v-y">y</td><td class="v-efuse">efuse</td><td class="v-efuse">efuse</td><td class="v-"></td><td class="v-variant">variant</td><td class="v-variant">variant</td></tr>
+        <tr><td>esp32s2</td><td>1</td><td>47</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-variant">variant</td><td class="v-"></td></tr>
+        <tr><td>esp32s3</td><td>2</td><td>49</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32c2</td><td>1</td><td>21</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td></tr>
+        <tr><td>esp32c3</td><td>1</td><td>22</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32c5</td><td>1</td><td>29</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32c6</td><td>1</td><td>31</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32c61</td><td>1</td><td>30</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32h2</td><td>1</td><td>28</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32h21</td><td>1</td><td>26</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32h4</td><td>2</td><td>40</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32p4</td><td>2</td><td>55</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td></tr>
+        <tr><td>esp32s31</td><td>2</td><td>62</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="variant-names">Variant names (esptool)</h2>
+    <p>
+      Lookup table in both directions: name &rarr; condition, and values &rarr; name (conditions never overlap;
+      a combination that matches no row is "unknown" to esptool).
+      The names are what esptool's <code>get_chip_description()</code> reports.
+      For chips whose name is composed from temperature grade, flash and PSRAM capacity
+      (C5, C61, H2, H21, H4, S31), all combinations are listed; not all of them exist as products.
+      Where each value is read from is listed in <a href="#efuse-fields">eFuse fields</a>.
+      <code>revision</code> is major.minor; an omitted value means "any".
+    </p>
+    <table class="tablesorter">
+      <thead><tr>
+        <th class="filter-select filter-exact">chip</th><th>name</th><th>condition</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>esp32</td><td>ESP32-D0WDQ6</td><td>pkg_version=0; revision&lt;v3.0; single_core=0</td></tr>
+        <tr><td>esp32</td><td>ESP32-S0WDQ6</td><td>pkg_version=0; single_core=1</td></tr>
+        <tr><td>esp32</td><td>ESP32-D0WDQ6-V3</td><td>pkg_version=0; revision&gt;=v3.0; single_core=0</td></tr>
+        <tr><td>esp32</td><td>ESP32-D0WD</td><td>pkg_version=1; revision&lt;v3.0; single_core=0</td></tr>
+        <tr><td>esp32</td><td>ESP32-S0WD</td><td>pkg_version=1; single_core=1</td></tr>
+        <tr><td>esp32</td><td>ESP32-D0WD-V3</td><td>pkg_version=1; revision&gt;=v3.0; single_core=0</td></tr>
+        <tr><td>esp32</td><td>ESP32-D2WD</td><td>pkg_version=2</td></tr>
+        <tr><td>esp32</td><td>ESP32-U4WDH</td><td>pkg_version=4</td></tr>
+        <tr><td>esp32</td><td>ESP32-PICO-D4</td><td>pkg_version=5; revision&lt;v3.0</td></tr>
+        <tr><td>esp32</td><td>ESP32-PICO-V3</td><td>pkg_version=5; revision&gt;=v3.0</td></tr>
+        <tr><td>esp32</td><td>ESP32-PICO-V3-02</td><td>pkg_version=6</td></tr>
+        <tr><td>esp32</td><td>ESP32-D0WDR2-V3</td><td>pkg_version=7</td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2</td><td>flash_cap=0; psram_cap=0</td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2R2</td><td>flash_cap=0; psram_cap=1</td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2FH2</td><td>flash_cap=1; psram_cap=0</td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2FH4</td><td>flash_cap=2; psram_cap=0</td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2FNR2</td><td>flash_cap=2; psram_cap=1</td></tr>
+        <tr><td>esp32s3</td><td>ESP32-S3 (QFN56)</td><td>pkg_version=0</td></tr>
+        <tr><td>esp32s3</td><td>ESP32-S3-PICO-1 (LGA56)</td><td>pkg_version=1</td></tr>
+        <tr><td>esp32c2</td><td>ESP32-C2</td><td>pkg_version=0</td></tr>
+        <tr><td>esp32c2</td><td>ESP8684H</td><td>pkg_version=1</td></tr>
+        <tr><td>esp32c3</td><td>ESP32-C3 (QFN32)</td><td>pkg_version=0</td></tr>
+        <tr><td>esp32c3</td><td>ESP8685 (QFN28)</td><td>pkg_version=1</td></tr>
+        <tr><td>esp32c3</td><td>ESP32-C3 AZ (QFN32)</td><td>pkg_version=2</td></tr>
+        <tr><td>esp32c3</td><td>ESP8686 (QFN24)</td><td>pkg_version=3</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5N</td><td>temp=0; flash_cap=0; psram_cap=0</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5NR4</td><td>temp=0; flash_cap=0; psram_cap=1</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5NR8</td><td>temp=0; flash_cap=0; psram_cap=2</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5NF4</td><td>temp=0; flash_cap=1; psram_cap=0</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5NF4R4</td><td>temp=0; flash_cap=1; psram_cap=1</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5NF4R8</td><td>temp=0; flash_cap=1; psram_cap=2</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5H</td><td>temp=1; flash_cap=0; psram_cap=0</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5HR4</td><td>temp=1; flash_cap=0; psram_cap=1</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5HR8</td><td>temp=1; flash_cap=0; psram_cap=2</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5HF4</td><td>temp=1; flash_cap=1; psram_cap=0</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5HF4R4</td><td>temp=1; flash_cap=1; psram_cap=1</td></tr>
+        <tr><td>esp32c5</td><td>ESP32-C5HF4R8</td><td>temp=1; flash_cap=1; psram_cap=2</td></tr>
+        <tr><td>esp32c6</td><td>ESP32-C6 (QFN40)</td><td>pkg_version=0</td></tr>
+        <tr><td>esp32c6</td><td>ESP32-C6FH4 (QFN32)</td><td>pkg_version=1; flash_cap=1</td></tr>
+        <tr><td>esp32c6</td><td>ESP32-C6FH8 (QFN32)</td><td>pkg_version=1; flash_cap=2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61N</td><td>temp=0; flash_cap=0; psram_cap=0; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NLA</td><td>temp=0; flash_cap=0; psram_cap=0; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NR2</td><td>temp=0; flash_cap=0; psram_cap=1; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NR2LA</td><td>temp=0; flash_cap=0; psram_cap=1; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NR8</td><td>temp=0; flash_cap=0; psram_cap=2; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NR8LA</td><td>temp=0; flash_cap=0; psram_cap=2; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF4</td><td>temp=0; flash_cap=1; psram_cap=0; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF4LA</td><td>temp=0; flash_cap=1; psram_cap=0; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF4R2</td><td>temp=0; flash_cap=1; psram_cap=1; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF4R2LA</td><td>temp=0; flash_cap=1; psram_cap=1; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF4R8</td><td>temp=0; flash_cap=1; psram_cap=2; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF4R8LA</td><td>temp=0; flash_cap=1; psram_cap=2; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF8</td><td>temp=0; flash_cap=2; psram_cap=0; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF8LA</td><td>temp=0; flash_cap=2; psram_cap=0; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF8R2</td><td>temp=0; flash_cap=2; psram_cap=1; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF8R2LA</td><td>temp=0; flash_cap=2; psram_cap=1; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF8R8</td><td>temp=0; flash_cap=2; psram_cap=2; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61NF8R8LA</td><td>temp=0; flash_cap=2; psram_cap=2; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61H</td><td>temp=1; flash_cap=0; psram_cap=0; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HLA</td><td>temp=1; flash_cap=0; psram_cap=0; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HR2</td><td>temp=1; flash_cap=0; psram_cap=1; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HR2LA</td><td>temp=1; flash_cap=0; psram_cap=1; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HR8</td><td>temp=1; flash_cap=0; psram_cap=2; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HR8LA</td><td>temp=1; flash_cap=0; psram_cap=2; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF4</td><td>temp=1; flash_cap=1; psram_cap=0; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF4LA</td><td>temp=1; flash_cap=1; psram_cap=0; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF4R2</td><td>temp=1; flash_cap=1; psram_cap=1; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF4R2LA</td><td>temp=1; flash_cap=1; psram_cap=1; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF4R8</td><td>temp=1; flash_cap=1; psram_cap=2; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF4R8LA</td><td>temp=1; flash_cap=1; psram_cap=2; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF8</td><td>temp=1; flash_cap=2; psram_cap=0; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF8LA</td><td>temp=1; flash_cap=2; psram_cap=0; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF8R2</td><td>temp=1; flash_cap=2; psram_cap=1; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF8R2LA</td><td>temp=1; flash_cap=2; psram_cap=1; pkg_version=3</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF8R8</td><td>temp=1; flash_cap=2; psram_cap=2; pkg_version=0,1,2</td></tr>
+        <tr><td>esp32c61</td><td>ESP32-C61HF8R8LA</td><td>temp=1; flash_cap=2; psram_cap=2; pkg_version=3</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2</td><td>flash_cap=0; pkg_version=0</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FH4</td><td>flash_cap=1; pkg_version=0; revision&lt;v1.2; temp=1</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FN4</td><td>flash_cap=1; pkg_version=0; revision&lt;v1.2; temp=2</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FH4S</td><td>flash_cap=1; pkg_version=0; revision&gt;=v1.2; temp=1</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FN4S</td><td>flash_cap=1; pkg_version=0; revision&gt;=v1.2; temp=2</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FH2</td><td>flash_cap=2; pkg_version=0; revision&lt;v1.2; temp=1</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FN2</td><td>flash_cap=2; pkg_version=0; revision&lt;v1.2; temp=2</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FH2S</td><td>flash_cap=2; pkg_version=0; revision&gt;=v1.2; temp=1</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FN2S</td><td>flash_cap=2; pkg_version=0; revision&gt;=v1.2; temp=2</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FH1</td><td>flash_cap=3; pkg_version=0; revision&lt;v1.2; temp=1</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FN1</td><td>flash_cap=3; pkg_version=0; revision&lt;v1.2; temp=2</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FH1S</td><td>flash_cap=3; pkg_version=0; revision&gt;=v1.2; temp=1</td></tr>
+        <tr><td>esp32h2</td><td>ESP32-H2FN1S</td><td>flash_cap=3; pkg_version=0; revision&gt;=v1.2; temp=2</td></tr>
+        <tr><td>esp32h21</td><td>ESP32-H21N</td><td>temp=0; flash_cap=0</td></tr>
+        <tr><td>esp32h21</td><td>ESP32-H21NF4</td><td>temp=0; flash_cap=1</td></tr>
+        <tr><td>esp32h21</td><td>ESP32-H21NF2</td><td>temp=0; flash_cap=2</td></tr>
+        <tr><td>esp32h21</td><td>ESP32-H21H</td><td>temp=1; flash_cap=0</td></tr>
+        <tr><td>esp32h21</td><td>ESP32-H21HF4</td><td>temp=1; flash_cap=1</td></tr>
+        <tr><td>esp32h21</td><td>ESP32-H21HF2</td><td>temp=1; flash_cap=2</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4H</td><td>temp=1; flash_cap=0; psram_cap=0</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HR8</td><td>temp=1; flash_cap=0; psram_cap=1</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HR2</td><td>temp=1; flash_cap=0; psram_cap=2</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HF4</td><td>temp=1; flash_cap=1; psram_cap=0; flash_vendor!=3 (PY)</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HFL4</td><td>temp=1; flash_cap=1; psram_cap=0; flash_vendor=3 (PY)</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HF4R8</td><td>temp=1; flash_cap=1; psram_cap=1; flash_vendor!=3 (PY)</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HFL4R8</td><td>temp=1; flash_cap=1; psram_cap=1; flash_vendor=3 (PY)</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HF4R2</td><td>temp=1; flash_cap=1; psram_cap=2; flash_vendor!=3 (PY)</td></tr>
+        <tr><td>esp32h4</td><td>ESP32-H4HFL4R2</td><td>temp=1; flash_cap=1; psram_cap=2; flash_vendor=3 (PY)</td></tr>
+        <tr><td>esp32p4</td><td>ESP32-P4</td><td>pkg_version=0</td></tr>
+        <tr><td>esp32s31</td><td>ESP32-S31N</td><td>temp=1; psram_cap=0</td></tr>
+        <tr><td>esp32s31</td><td>ESP32-S31NRV16</td><td>temp=1; psram_cap=1</td></tr>
+        <tr><td>esp32s31</td><td>ESP32-S31NRV32</td><td>temp=1; psram_cap=2</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="efuse-fields">eFuse fields used in the conditions</h2>
+    <p>
+      Bit positions of the values above, extracted from esptool's read functions and matched against the
+      ESP-IDF eFuse table (<code>components/efuse/&lt;chip&gt;/esp_efuse_table.csv</code>, column "ESP-IDF field").
+      value = sum of each row's bits shifted left by "value shift" (a value split over several rows has several rows).
+      In ESP-IDF, read a field with <code>esp_efuse_read_field_blob(ESP_EFUSE_&lt;FIELD&gt;, &amp;v, bit_count)</code>,
+      or the revision with <code>efuse_hal_chip_revision()</code> (major * 100 + minor);
+      on a host PC, <code>espefuse summary</code> prints the same fields.
+      Rows marked "non-linear" need the mapping in the note (ESP32 major revision).
+      Every generation run checks, for all bit patterns of these fields, that looking up the name through these two
+      tables gives the same result as esptool.
+    </p>
+    <table class="tablesorter">
+      <thead><tr>
+        <th class="filter-select filter-exact">chip</th><th class="filter-select">value</th><th>block</th><th>bit start</th><th>bit count</th><th>value shift</th><th>ESP-IDF field</th><th>note</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>esp32</td><td>pkg_version</td><td>EFUSE_BLK0</td><td>105</td><td>3</td><td>0</td><td>CHIP_PACKAGE</td><td></td></tr>
+        <tr><td>esp32</td><td>pkg_version</td><td>EFUSE_BLK0</td><td>98</td><td>1</td><td>3</td><td>CHIP_PACKAGE_4BIT</td><td></td></tr>
+        <tr><td>esp32</td><td>major_rev</td><td>EFUSE_BLK0</td><td>111</td><td>1</td><td>0</td><td>CHIP_VER_REV1</td><td>non-linear: 0-&gt;0; 1-&gt;1; 2-&gt;0; 3-&gt;2; 4-&gt;0; 5-&gt;0; 6-&gt;0; 7-&gt;3</td></tr>
+        <tr><td>esp32</td><td>major_rev</td><td>EFUSE_BLK0</td><td>180</td><td>1</td><td>1</td><td>CHIP_VER_REV2</td><td>non-linear: 0-&gt;0; 1-&gt;1; 2-&gt;0; 3-&gt;2; 4-&gt;0; 5-&gt;0; 6-&gt;0; 7-&gt;3</td></tr>
+        <tr><td>esp32</td><td>major_rev</td><td>register 0x3FF6607C</td><td>31</td><td>1</td><td>2</td><td></td><td>non-linear: 0-&gt;0; 1-&gt;1; 2-&gt;0; 3-&gt;2; 4-&gt;0; 5-&gt;0; 6-&gt;0; 7-&gt;3</td></tr>
+        <tr><td>esp32</td><td>minor_rev</td><td>EFUSE_BLK0</td><td>184</td><td>2</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32</td><td>single_core</td><td>EFUSE_BLK0</td><td>96</td><td>1</td><td>0</td><td>DISABLE_APP_CPU</td><td></td></tr>
+        <tr><td>esp32s2</td><td>flash_cap</td><td>EFUSE_BLK1</td><td>117</td><td>4</td><td>0</td><td>FLASH_VERSION</td><td></td></tr>
+        <tr><td>esp32s2</td><td>psram_cap</td><td>EFUSE_BLK1</td><td>124</td><td>4</td><td>0</td><td>PSRAM_VERSION</td><td></td></tr>
+        <tr><td>esp32s2</td><td>major_rev</td><td>EFUSE_BLK1</td><td>114</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32s2</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>132</td><td>3</td><td>0</td><td>WAFER_VERSION_MINOR_LO</td><td></td></tr>
+        <tr><td>esp32s2</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>116</td><td>1</td><td>3</td><td>WAFER_VERSION_MINOR_HI</td><td></td></tr>
+        <tr><td>esp32s3</td><td>pkg_version</td><td>EFUSE_BLK1</td><td>117</td><td>3</td><td>0</td><td>PKG_VERSION</td><td></td></tr>
+        <tr><td>esp32s3</td><td>major_rev</td><td>EFUSE_BLK1</td><td>184</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32s3</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>114</td><td>3</td><td>0</td><td>WAFER_VERSION_MINOR_LO</td><td></td></tr>
+        <tr><td>esp32s3</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>183</td><td>1</td><td>3</td><td>WAFER_VERSION_MINOR_HI</td><td></td></tr>
+        <tr><td>esp32c2</td><td>pkg_version</td><td>EFUSE_BLK2</td><td>54</td><td>3</td><td>0</td><td>PKG_VERSION</td><td></td></tr>
+        <tr><td>esp32c2</td><td>major_rev</td><td>EFUSE_BLK2</td><td>52</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32c2</td><td>minor_rev</td><td>EFUSE_BLK2</td><td>48</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32c3</td><td>pkg_version</td><td>EFUSE_BLK1</td><td>117</td><td>3</td><td>0</td><td>PKG_VERSION</td><td></td></tr>
+        <tr><td>esp32c3</td><td>major_rev</td><td>EFUSE_BLK1</td><td>184</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32c3</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>114</td><td>3</td><td>0</td><td>WAFER_VERSION_MINOR_LO</td><td></td></tr>
+        <tr><td>esp32c3</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>183</td><td>1</td><td>3</td><td>WAFER_VERSION_MINOR_HI</td><td></td></tr>
+        <tr><td>esp32c5</td><td>flash_cap</td><td>EFUSE_BLK1</td><td>77</td><td>3</td><td>0</td><td>FLASH_CAP</td><td></td></tr>
+        <tr><td>esp32c5</td><td>psram_cap</td><td>EFUSE_BLK1</td><td>83</td><td>3</td><td>0</td><td>PSRAM_CAP</td><td></td></tr>
+        <tr><td>esp32c5</td><td>temp</td><td>EFUSE_BLK1</td><td>88</td><td>2</td><td>0</td><td>TEMP</td><td></td></tr>
+        <tr><td>esp32c5</td><td>major_rev</td><td>EFUSE_BLK1</td><td>68</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32c5</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>64</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32c6</td><td>pkg_version</td><td>EFUSE_BLK1</td><td>120</td><td>3</td><td>0</td><td>PKG_VERSION</td><td></td></tr>
+        <tr><td>esp32c6</td><td>flash_cap</td><td>EFUSE_BLK1</td><td>128</td><td>3</td><td>0</td><td>FLASH_CAP</td><td></td></tr>
+        <tr><td>esp32c6</td><td>major_rev</td><td>EFUSE_BLK1</td><td>118</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32c6</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>114</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32c61</td><td>pkg_version</td><td>EFUSE_BLK1</td><td>90</td><td>3</td><td>0</td><td>PKG_VERSION</td><td></td></tr>
+        <tr><td>esp32c61</td><td>flash_cap</td><td>EFUSE_BLK1</td><td>77</td><td>3</td><td>0</td><td>FLASH_CAP</td><td></td></tr>
+        <tr><td>esp32c61</td><td>psram_cap</td><td>EFUSE_BLK1</td><td>83</td><td>3</td><td>0</td><td>PSRAM_CAP</td><td></td></tr>
+        <tr><td>esp32c61</td><td>temp</td><td>EFUSE_BLK1</td><td>88</td><td>2</td><td>0</td><td>TEMP</td><td></td></tr>
+        <tr><td>esp32c61</td><td>major_rev</td><td>EFUSE_BLK1</td><td>68</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32c61</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>64</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32h2</td><td>pkg_version</td><td>EFUSE_BLK1</td><td>128</td><td>3</td><td>0</td><td>PKG_VERSION</td><td></td></tr>
+        <tr><td>esp32h2</td><td>flash_cap</td><td>EFUSE_BLK1</td><td>120</td><td>3</td><td>0</td><td>FLASH_CAP</td><td></td></tr>
+        <tr><td>esp32h2</td><td>temp</td><td>EFUSE_BLK1</td><td>123</td><td>2</td><td>0</td><td>FLASH_TEMP</td><td></td></tr>
+        <tr><td>esp32h2</td><td>major_rev</td><td>EFUSE_BLK1</td><td>117</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32h2</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>114</td><td>3</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32h21</td><td>flash_cap</td><td>EFUSE_BLK1</td><td>120</td><td>3</td><td>0</td><td>FLASH_CAP</td><td></td></tr>
+        <tr><td>esp32h21</td><td>temp</td><td>EFUSE_BLK1</td><td>126</td><td>2</td><td>0</td><td>TEMP</td><td></td></tr>
+        <tr><td>esp32h21</td><td>major_rev</td><td>EFUSE_BLK1</td><td>168</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32h21</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>164</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32h4</td><td>flash_cap</td><td>EFUSE_BLK1</td><td>127</td><td>3</td><td>0</td><td>FLASH_CAP</td><td></td></tr>
+        <tr><td>esp32h4</td><td>psram_cap</td><td>EFUSE_BLK1</td><td>133</td><td>3</td><td>0</td><td>PSRAM_CAP</td><td></td></tr>
+        <tr><td>esp32h4</td><td>temp</td><td>EFUSE_BLK1</td><td>138</td><td>2</td><td>0</td><td>TEMP</td><td></td></tr>
+        <tr><td>esp32h4</td><td>flash_vendor</td><td>EFUSE_BLK1</td><td>130</td><td>3</td><td>0</td><td>FLASH_VENDOR</td><td>1=FM; 2=XMC; 3=PY</td></tr>
+        <tr><td>esp32h4</td><td>major_rev</td><td>EFUSE_BLK1</td><td>118</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32h4</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>114</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32p4</td><td>pkg_version</td><td>EFUSE_BLK1</td><td>84</td><td>3</td><td>0</td><td>PKG_VERSION</td><td></td></tr>
+        <tr><td>esp32p4</td><td>major_rev</td><td>EFUSE_BLK1</td><td>68</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR_LO</td><td></td></tr>
+        <tr><td>esp32p4</td><td>major_rev</td><td>EFUSE_BLK1</td><td>87</td><td>1</td><td>2</td><td>WAFER_VERSION_MAJOR_HI</td><td></td></tr>
+        <tr><td>esp32p4</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>64</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+        <tr><td>esp32s31</td><td>psram_cap</td><td>EFUSE_BLK1</td><td>127</td><td>3</td><td>0</td><td>PSRAM_CAP</td><td></td></tr>
+        <tr><td>esp32s31</td><td>temp</td><td>EFUSE_BLK1</td><td>130</td><td>2</td><td>0</td><td>TEMP</td><td></td></tr>
+        <tr><td>esp32s31</td><td>major_rev</td><td>EFUSE_BLK1</td><td>118</td><td>2</td><td>0</td><td>WAFER_VERSION_MAJOR</td><td></td></tr>
+        <tr><td>esp32s31</td><td>minor_rev</td><td>EFUSE_BLK1</td><td>114</td><td>4</td><td>0</td><td>WAFER_VERSION_MINOR</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Package IDs (ESP-IDF)</h2>
+    <p>Only chips whose package IDs are defined in ESP-IDF are listed. Feature columns show what the variant adds.</p>
+    <table class="tablesorter">
+      <thead><tr>
+        <th class="filter-select filter-exact">chip</th><th>variant</th><th>package ID (eFuse)</th><th>Embedded flash</th><th>Embedded PSRAM</th><th>note</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>esp32</td><td>ESP32D0WDQ6</td><td>0</td><td class="v-"></td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32</td><td>ESP32D0WDQ5</td><td>1</td><td class="v-"></td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32</td><td>ESP32D2WDQ5</td><td>2</td><td class="v-y">y</td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32</td><td>ESP32PICOD2</td><td>4</td><td class="v-"></td><td class="v-"></td><td>Deprecated: this chip was never mass produced</td></tr>
+        <tr><td>esp32</td><td>ESP32U4WDH</td><td>4</td><td class="v-y">y</td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32</td><td>ESP32PICOD4</td><td>5</td><td class="v-y">y</td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32</td><td>ESP32PICOV302</td><td>6</td><td class="v-y">y</td><td class="v-y">y</td><td></td></tr>
+        <tr><td>esp32</td><td>ESP32D0WDR2V3</td><td>7</td><td class="v-"></td><td class="v-y">y</td><td></td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2</td><td>0</td><td class="v-"></td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2FH16</td><td>1</td><td class="v-y">y</td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32s2</td><td>ESP32-S2FH32</td><td>2</td><td class="v-y">y</td><td class="v-"></td><td></td></tr>
+        <tr><td>esp32s3</td><td>ESP32S3</td><td>0</td><td class="v-"></td><td class="v-"></td><td>QFN56</td></tr>
+        <tr><td>esp32s3</td><td>ESP32S3PICO</td><td>1</td><td class="v-"></td><td class="v-"></td><td>LGA56</td></tr>
+        <tr><td>esp32c3</td><td>ESP32C3</td><td>0</td><td class="v-"></td><td class="v-"></td><td>QFN32</td></tr>
+        <tr><td>esp32c3</td><td>ESP8685</td><td>1</td><td class="v-"></td><td class="v-"></td><td>QFN28</td></tr>
+        <tr><td>esp32c3</td><td>ESP32C3AZ</td><td>2</td><td class="v-"></td><td class="v-"></td><td>QFN32</td></tr>
+        <tr><td>esp32c3</td><td>ESP8686</td><td>3</td><td class="v-"></td><td class="v-"></td><td>QFN24</td></tr>
+      </tbody>
+    </table>
+  </body>
+</html>
