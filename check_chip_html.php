@@ -6,6 +6,7 @@ function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 $variant_names = read_tsv(__DIR__ . '/chip_variants.csv', 3);
 $esptool_features = read_tsv(__DIR__ . '/chip_features.csv', 3);
 $efuse_fields = read_tsv(__DIR__ . '/chip_efuse_fields.csv', 8);
+$psram_interfaces = load_psram_interfaces();
 $labels = array('WIFI_BGN' => 'Wi-Fi', 'BT' => 'BT Classic', 'BLE' => 'BLE', 'IEEE802154' => 'IEEE 802.15.4', 'EMB_FLASH' => 'Embedded flash (esp_chip_info)', 'EMB_PSRAM' => 'Embedded PSRAM (esp_chip_info)');
 ?>
 <!DOCTYPE html>
@@ -48,6 +49,13 @@ $labels = array('WIFI_BGN' => 'Wi-Fi', 'BT' => 'BT Classic', 'BLE' => 'BLE', 'IE
       the "by eFuse" columns list what esptool detects from eFuse values, with the value name in parentheses
       (details in <a href="#features">Features</a>).
     </p>
+    <p>
+      PSRAM interface by capacity describes in-package PSRAM, keyed by chip and capacity.
+      Quad = 4 data lines; Octal = 8; Hex = 16. Unknown = interface not verified for that capacity.
+      This column includes datasheet capacities that esptool does not decode, and esptool capacities
+      not listed in the datasheet; it does not imply that every capacity code is a shipping product.
+      See <a href="#psram-interfaces">sources and qualifications</a> or <a href="psram_interfaces.csv">psram_interfaces.csv</a>.
+    </p>
 
     <h2>Chips</h2>
     <table class="tablesorter">
@@ -56,6 +64,7 @@ $labels = array('WIFI_BGN' => 'Wi-Fi', 'BT' => 'BT Classic', 'BLE' => 'BLE', 'IE
 <?php foreach($labels as $label){ echo '        <th>' . h($label) . "</th>\n"; } ?>
         <th>Embedded flash by eFuse (esptool)</th>
         <th>Embedded PSRAM by eFuse (esptool)</th>
+        <th>PSRAM interface by capacity</th>
       </tr></thead>
       <tbody>
 <?php
@@ -65,6 +74,7 @@ foreach($data as $chip => $info){
 		echo '<td class="v-' . h($v) . '">' . h($v) . '</td>';
 	}
 	echo '<td>' . h($info['flash_by_efuse']) . '</td><td>' . h($info['psram_by_efuse']) . '</td>';
+	echo '<td>' . str_replace('; ', '<br>', h($info['psram_interface_by_capacity'])) . '</td>';
 	echo "</tr>\n";
 }
 ?>
@@ -103,12 +113,32 @@ foreach($variant_names as $v){
     </p>
     <table class="tablesorter">
       <thead><tr>
-        <th class="filter-select filter-exact">chip</th><th>feature</th><th>condition</th>
+        <th class="filter-select filter-exact">chip</th><th>feature</th><th>condition</th><th>PSRAM interface</th>
       </tr></thead>
       <tbody>
 <?php
 foreach($esptool_features as $v){
-	echo '        <tr><td>' . h($v[0]) . '</td><td>' . h($v[1]) . '</td><td>' . h($v[2]) . "</td></tr>\n";
+	echo '        <tr><td>' . h($v[0]) . '</td><td>' . h($v[1]) . '</td><td>' . h($v[2]) . '</td>';
+	echo '<td>' . h(psram_feature_interface($psram_interfaces, $v[0], $v[1])) . "</td></tr>\n";
+}
+?>
+      </tbody>
+    </table>
+
+    <h2 id="psram-interfaces">In-package PSRAM interfaces (datasheet references)</h2>
+    <p>Manually verified on 2026-11-22. Unknown entries require further documentation; capacities are nominal, before any ECC reservation.</p>
+    <table class="tablesorter">
+      <thead><tr>
+        <th class="filter-select filter-exact">chip</th><th>PSRAM capacity (MB)</th><th class="filter-select">interface</th><th>source</th><th>note</th>
+      </tr></thead>
+      <tbody>
+<?php
+foreach($psram_interfaces as $chip => $sizes){
+	foreach($sizes as $size => $info){
+		$source = h($info['source']);
+		if($info['source_url'] !== '') $source = '<a href="' . h($info['source_url']) . '">' . $source . '</a>';
+		echo '        <tr><td>' . h($chip) . '</td><td>' . $size . '</td><td>' . h($info['interface']) . '</td><td>' . $source . '</td><td>' . h($info['note']) . "</td></tr>\n";
+	}
 }
 ?>
       </tbody>

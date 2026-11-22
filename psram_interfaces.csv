@@ -1,0 +1,20 @@
+chip	capacity_mb	interface	source	source_url	note
+esp32	2	Quad	ESP32-WROOM-32E/32UE Datasheet v2.1 Tables 1/2	https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf	2 MB in-package PSRAM; esptool reports presence without capacity
+esp32s2	2	Quad	ESP32-S2 Datasheet v1.9 Table 1-1	https://documentation.espressif.com/esp32-s2_datasheet_en.pdf	
+esp32s2	4	Unknown	ESP32-S2 Datasheet v1.9 Table 1-1	https://documentation.espressif.com/esp32-s2_datasheet_en.pdf	esptool capacity code exists; no matching in-package variant in this datasheet
+esp32s3	2	Quad	ESP32-S3 Datasheet v2.2 Table 1-1	https://documentation.espressif.com/esp32-s3_datasheet_en.pdf	
+esp32s3	4	Unknown	ESP32-S3 Datasheet v2.2 Table 1-1	https://documentation.espressif.com/esp32-s3_datasheet_en.pdf	esptool capacity code exists; no matching in-package variant in this datasheet
+esp32s3	8	Octal	ESP32-S3 Datasheet v2.2 Table 1-1	https://documentation.espressif.com/esp32-s3_datasheet_en.pdf	
+esp32s3	16	Octal	ESP32-S3 Datasheet v2.2 Table 1-1	https://documentation.espressif.com/esp32-s3_datasheet_en.pdf	
+esp32c5	2	Quad	ESP32-C5 Datasheet v1.5 Table 1-1	https://documentation.espressif.com/esp32-c5_datasheet_en.pdf	Datasheet capacity; esptool currently reports psram_cap=1 as 4MB instead
+esp32c5	4	Unknown	ESP32-C5 Datasheet v1.5 Table 1-1	https://documentation.espressif.com/esp32-c5_datasheet_en.pdf	esptool reports psram_cap=1 as 4MB; datasheet lists 2MB and 8MB variants
+esp32c5	8	Quad	ESP32-C5 Datasheet v1.5 Table 1-1	https://documentation.espressif.com/esp32-c5_datasheet_en.pdf	
+esp32c61	2	Quad	ESP32-C61 Datasheet v1.1 Table 1-1	https://documentation.espressif.com/esp32-c61_datasheet_en.pdf	
+esp32c61	8	Quad	ESP32-C61 Datasheet v1.1 Table 1-1	https://documentation.espressif.com/esp32-c61_datasheet_en.pdf	
+esp32h4	2	Unknown	esptool capacity only		Public datasheet not verified; do not infer interface from capacity
+esp32h4	8	Unknown	esptool capacity only		Public datasheet not verified; do not infer interface from capacity
+esp32p4	16	Octal / Hex	ESP32-P4 Datasheet v0.7 (pre-release) Table 1-1	https://documentation.espressif.com/esp32-p4_datasheet_en.pdf	ESP32-P4NRW16X/NRW32X revision v3.x: OPI has 8-bit data; HPI has 16-bit data (Table 1-1 note 4)
+esp32p4	32	Octal / Hex	ESP32-P4 Datasheet v0.7 (pre-release) Table 1-1	https://documentation.espressif.com/esp32-p4_datasheet_en.pdf	ESP32-P4NRW16X/NRW32X revision v3.x: OPI has 8-bit data; HPI has 16-bit data (Table 1-1 note 4)
+esp32s31	8	Octal	ESP32-S31 Datasheet v0.6 (pre-release) Table 1-1	https://documentation.espressif.com/esp32-s31_datasheet_en.pdf	Datasheet variant NRV8; not currently decoded by esptool
+esp32s31	16	Octal	ESP32-S31 Datasheet v0.6 (pre-release) Table 1-1	https://documentation.espressif.com/esp32-s31_datasheet_en.pdf	
+esp32s31	32	Octal	ESP32-S31 Datasheet v0.6 (pre-release) Table 1-1	https://documentation.espressif.com/esp32-s31_datasheet_en.pdf	

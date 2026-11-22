@@ -4,6 +4,7 @@
 //  - esp-idf-master/components/soc/<chip>/include/soc/efuse_defs.h    : パッケージ品種 (EFUSE_*PKG*)
 //  - esp-idf-master/components/soc/<chip>/include/soc/Kconfig.soc_caps.in : GPIO 数
 //  - chip_features.csv (check_chip_variant_csv.py の出力)              : eFuse の値で決まる内蔵フラッシュ/PSRAM
+//  - psram_interfaces.csv (手動管理)                                 : 内蔵PSRAMの容量ごとのSPI方式と出典
 
 require_once __DIR__ . '/pins_lib.php';
 
@@ -137,6 +138,40 @@ function parse_gpio_count($chip){
 	return '';
 }
 
+function load_psram_interfaces(){
+	$data = array();
+	foreach(read_tsv(__DIR__ . '/psram_interfaces.csv', 6) as $row){
+		$data[$row[0]][(int)$row[1]] = array('interface' => $row[2], 'source' => $row[3], 'source_url' => $row[4], 'note' => $row[5]);
+	}
+	return $data;
+}
+
+// 容量だけで方式を推測しない。未登録の esptool 容量も Unknown として残す。
+function psram_interface_summary($interfaces, $features, $chip){
+	$sizes = isset($interfaces[$chip]) ? $interfaces[$chip] : array();
+	foreach($features as $f){
+		if($f[0] === $chip && preg_match('/^Embedded PSRAM (\d+)MB$/', $f[1], $m) && !isset($sizes[(int)$m[1]])){
+			$sizes[(int)$m[1]] = array('interface' => 'Unknown');
+		}
+	}
+	ksort($sizes, SORT_NUMERIC);
+	$result = array();
+	foreach($sizes as $size => $info){
+		$result[] = $size . 'MB: ' . $info['interface'];
+	}
+	return implode('; ', $result);
+}
+
+function psram_feature_interface($interfaces, $chip, $feature){
+	if(preg_match('/^Embedded PSRAM (\d+)MB$/', $feature, $m)){
+		return isset($interfaces[$chip][(int)$m[1]]) ? $interfaces[$chip][(int)$m[1]]['interface'] : 'Unknown';
+	}
+	if($feature === 'Embedded PSRAM'){
+		return 'Unknown (capacity not reported by esptool)';
+	}
+	return '';
+}
+
 // チップ行と品種行を返す。機能の値: y = あり / efuse = eFuse 設定による / variant = 品種による
 function collect_chips(){
 	$chips = array();
@@ -148,6 +183,7 @@ function collect_chips(){
 	}
 
 	$esptool_features = read_tsv(__DIR__ . '/chip_features.csv', 3);
+	$psram_interfaces = load_psram_interfaces();
 	$result = array();
 	foreach(chip_order($chips) as $chip){
 		$info = parse_chip_info($chip);
@@ -178,6 +214,7 @@ function collect_chips(){
 			'features' => $features,
 			'flash_by_efuse' => embedded_by_efuse($esptool_features, $chip, 'Flash'),
 			'psram_by_efuse' => embedded_by_efuse($esptool_features, $chip, 'PSRAM'),
+			'psram_interface_by_capacity' => psram_interface_summary($psram_interfaces, $esptool_features, $chip),
 			'variants' => $variants,
 		);
 	}

@@ -31,3 +31,10 @@ https://tanakamasayuki.github.io/ESP-IDF-SoC-Check/chip_features.csv
 https://tanakamasayuki.github.io/ESP-IDF-SoC-Check/chip_efuse_fields.csv
 
 Variant names (e.g. ESP32-S0WD, ESP32-PICO-V3) are enumerated from esptool's chip detection logic. The eFuse bit positions needed to detect a variant yourself are listed alongside.
+
+`chips.csv` and the chip table include `psram_interface_by_capacity` (e.g. `2MB: Quad; 8MB: Octal`).
+Interfaces are maintained by chip and nominal in-package PSRAM capacity in `psram_interfaces.csv` (tab-separated),
+with datasheet references and qualifications. The Features table also shows the interface beside each PSRAM capacity.
+`Unknown` means the interface has not been verified; empty cells in the Features table mean the feature is not a PSRAM capacity.
+Datasheet capacities and esptool capacity codes can differ, so both are retained without inferring an interface from capacity alone.
+These entries do not describe arbitrary external PSRAM or guarantee that every esptool capacity code is a shipping product.

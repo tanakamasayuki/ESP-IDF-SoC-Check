@@ -38,6 +38,13 @@
       the "by eFuse" columns list what esptool detects from eFuse values, with the value name in parentheses
       (details in <a href="#features">Features</a>).
     </p>
+    <p>
+      PSRAM interface by capacity describes in-package PSRAM, keyed by chip and capacity.
+      Quad = 4 data lines; Octal = 8; Hex = 16. Unknown = interface not verified for that capacity.
+      This column includes datasheet capacities that esptool does not decode, and esptool capacities
+      not listed in the datasheet; it does not imply that every capacity code is a shipping product.
+      See <a href="#psram-interfaces">sources and qualifications</a> or <a href="psram_interfaces.csv">psram_interfaces.csv</a>.
+    </p>
 
     <h2>Chips</h2>
     <table class="tablesorter">
@@ -51,21 +58,22 @@
         <th>Embedded PSRAM (esp_chip_info)</th>
         <th>Embedded flash by eFuse (esptool)</th>
         <th>Embedded PSRAM by eFuse (esptool)</th>
+        <th>PSRAM interface by capacity</th>
       </tr></thead>
       <tbody>
-        <tr><td>esp32</td><td>1/2</td><td>40</td><td class="v-y">y</td><td class="v-efuse">efuse</td><td class="v-efuse">efuse</td><td class="v-"></td><td class="v-variant">variant</td><td class="v-variant">variant</td><td>yes (pkg_version)</td><td>yes (pkg_version)</td></tr>
-        <tr><td>esp32s2</td><td>1</td><td>47</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-variant">variant</td><td class="v-"></td><td>2MB, 4MB (flash_cap)</td><td>2MB, 4MB (psram_cap)</td></tr>
-        <tr><td>esp32s3</td><td>2</td><td>49</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td>8MB, 4MB (flash_cap)</td><td>8MB, 2MB, 16MB, 4MB (psram_cap)</td></tr>
-        <tr><td>esp32c2</td><td>1</td><td>21</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td>4MB, 2MB, 1MB (flash_cap)</td><td></td></tr>
-        <tr><td>esp32c3</td><td>1</td><td>22</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td>4MB, 2MB, 1MB, 8MB (flash_cap)</td><td></td></tr>
-        <tr><td>esp32c5</td><td>1</td><td>29</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB (flash_cap)</td><td>4MB, 8MB (psram_cap)</td></tr>
-        <tr><td>esp32c6</td><td>1</td><td>31</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB, 8MB (flash_cap)</td><td></td></tr>
-        <tr><td>esp32c61</td><td>1</td><td>30</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td>4MB, 8MB (flash_cap)</td><td>2MB, 8MB (psram_cap)</td></tr>
-        <tr><td>esp32h2</td><td>1</td><td>28</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB, 2MB, 1MB (flash_cap)</td><td></td></tr>
-        <tr><td>esp32h21</td><td>1</td><td>26</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB, 2MB (flash_cap)</td><td></td></tr>
-        <tr><td>esp32h4</td><td>2</td><td>40</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB (flash_cap)</td><td>8MB, 2MB (psram_cap)</td></tr>
-        <tr><td>esp32p4</td><td>2</td><td>55</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td></td><td></td></tr>
-        <tr><td>esp32s31</td><td>2</td><td>62</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td></td><td>16MB, 32MB (psram_cap)</td></tr>
+        <tr><td>esp32</td><td>1/2</td><td>40</td><td class="v-y">y</td><td class="v-efuse">efuse</td><td class="v-efuse">efuse</td><td class="v-"></td><td class="v-variant">variant</td><td class="v-variant">variant</td><td>yes (pkg_version)</td><td>yes (pkg_version)</td><td>2MB: Quad</td></tr>
+        <tr><td>esp32s2</td><td>1</td><td>47</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-variant">variant</td><td class="v-"></td><td>2MB, 4MB (flash_cap)</td><td>2MB, 4MB (psram_cap)</td><td>2MB: Quad<br>4MB: Unknown</td></tr>
+        <tr><td>esp32s3</td><td>2</td><td>49</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td>8MB, 4MB (flash_cap)</td><td>8MB, 2MB, 16MB, 4MB (psram_cap)</td><td>2MB: Quad<br>4MB: Unknown<br>8MB: Octal<br>16MB: Octal</td></tr>
+        <tr><td>esp32c2</td><td>1</td><td>21</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td>4MB, 2MB, 1MB (flash_cap)</td><td></td><td></td></tr>
+        <tr><td>esp32c3</td><td>1</td><td>22</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td>4MB, 2MB, 1MB, 8MB (flash_cap)</td><td></td><td></td></tr>
+        <tr><td>esp32c5</td><td>1</td><td>29</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB (flash_cap)</td><td>4MB, 8MB (psram_cap)</td><td>2MB: Quad<br>4MB: Unknown<br>8MB: Quad</td></tr>
+        <tr><td>esp32c6</td><td>1</td><td>31</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB, 8MB (flash_cap)</td><td></td><td></td></tr>
+        <tr><td>esp32c61</td><td>1</td><td>30</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td>4MB, 8MB (flash_cap)</td><td>2MB, 8MB (psram_cap)</td><td>2MB: Quad<br>8MB: Quad</td></tr>
+        <tr><td>esp32h2</td><td>1</td><td>28</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB, 2MB, 1MB (flash_cap)</td><td></td><td></td></tr>
+        <tr><td>esp32h21</td><td>1</td><td>26</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB, 2MB (flash_cap)</td><td></td><td></td></tr>
+        <tr><td>esp32h4</td><td>2</td><td>40</td><td class="v-"></td><td class="v-"></td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-"></td><td>4MB (flash_cap)</td><td>8MB, 2MB (psram_cap)</td><td>2MB: Unknown<br>8MB: Unknown</td></tr>
+        <tr><td>esp32p4</td><td>2</td><td>55</td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td class="v-"></td><td></td><td></td><td>16MB: Octal / Hex<br>32MB: Octal / Hex</td></tr>
+        <tr><td>esp32s31</td><td>2</td><td>62</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-y">y</td><td class="v-"></td><td class="v-y">y</td><td></td><td>16MB, 32MB (psram_cap)</td><td>8MB: Octal<br>16MB: Octal<br>32MB: Octal</td></tr>
       </tbody>
     </table>
 
@@ -204,151 +212,180 @@
     </p>
     <table class="tablesorter">
       <thead><tr>
-        <th class="filter-select filter-exact">chip</th><th>feature</th><th>condition</th>
+        <th class="filter-select filter-exact">chip</th><th>feature</th><th>condition</th><th>PSRAM interface</th>
       </tr></thead>
       <tbody>
-        <tr><td>esp32</td><td>BT</td><td>disable_bt=0</td></tr>
-        <tr><td>esp32</td><td>Coding Scheme None</td><td>coding_scheme=0</td></tr>
-        <tr><td>esp32</td><td>Dual Core + LP Core</td><td>disable_app_cpu=0</td></tr>
-        <tr><td>esp32</td><td>Wi-Fi</td><td></td></tr>
-        <tr><td>esp32</td><td>Coding Scheme 3/4</td><td>coding_scheme=1</td></tr>
-        <tr><td>esp32</td><td>Coding Scheme Repeat (UNSUPPORTED)</td><td>coding_scheme=2</td></tr>
-        <tr><td>esp32</td><td>Coding Scheme None (may contain encoding data)</td><td>coding_scheme=3</td></tr>
-        <tr><td>esp32</td><td>Vref calibration in eFuse</td><td>adc_vref!=0</td></tr>
-        <tr><td>esp32</td><td>BLK3 partially reserved</td><td>blk3_part_reserve=1</td></tr>
-        <tr><td>esp32</td><td>240MHz</td><td>chip_cpu_freq_rated=1; chip_cpu_freq_low=0</td></tr>
-        <tr><td>esp32</td><td>160MHz</td><td>chip_cpu_freq_rated=1; chip_cpu_freq_low=1</td></tr>
-        <tr><td>esp32</td><td>Single Core + LP Core</td><td>disable_app_cpu=1</td></tr>
-        <tr><td>esp32</td><td>Embedded Flash</td><td>pkg_version=2,4,5,6</td></tr>
-        <tr><td>esp32</td><td>Embedded PSRAM</td><td>pkg_version=6</td></tr>
-        <tr><td>esp32s2</td><td>240MHz</td><td></td></tr>
-        <tr><td>esp32s2</td><td>No Embedded Flash</td><td>flash_cap=0</td></tr>
-        <tr><td>esp32s2</td><td>No Embedded PSRAM</td><td>psram_cap=0</td></tr>
-        <tr><td>esp32s2</td><td>No calibration in BLK2 of efuse</td><td>block2_version=0</td></tr>
-        <tr><td>esp32s2</td><td>Single Core</td><td></td></tr>
-        <tr><td>esp32s2</td><td>Wi-Fi</td><td></td></tr>
-        <tr><td>esp32s2</td><td>ADC and temperature sensor calibration in BLK2 of eFuse V1</td><td>block2_version=1</td></tr>
-        <tr><td>esp32s2</td><td>ADC and temperature sensor calibration in BLK2 of eFuse V2</td><td>block2_version=2</td></tr>
-        <tr><td>esp32s2</td><td>Embedded PSRAM 2MB</td><td>psram_cap=1</td></tr>
-        <tr><td>esp32s2</td><td>Embedded PSRAM 4MB</td><td>psram_cap=2</td></tr>
-        <tr><td>esp32s2</td><td>Embedded Flash 2MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32s2</td><td>Embedded Flash 4MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32s3</td><td>240MHz</td><td></td></tr>
-        <tr><td>esp32s3</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32s3</td><td>Dual Core + LP Core</td><td></td></tr>
-        <tr><td>esp32s3</td><td>Wi-Fi</td><td></td></tr>
-        <tr><td>esp32s3</td><td>Embedded PSRAM 8MB</td><td>psram_cap=1</td></tr>
-        <tr><td>esp32s3</td><td>PSRAM vendor AP_3v3</td><td>psram_cap!=0; psram_vendor=1 (AP_3v3)</td></tr>
-        <tr><td>esp32s3</td><td>PSRAM vendor AP_1v8</td><td>psram_cap!=0; psram_vendor=2 (AP_1v8)</td></tr>
-        <tr><td>esp32s3</td><td>Embedded PSRAM 2MB</td><td>psram_cap=2</td></tr>
-        <tr><td>esp32s3</td><td>Embedded PSRAM 16MB</td><td>psram_cap=3</td></tr>
-        <tr><td>esp32s3</td><td>Embedded PSRAM 4MB</td><td>psram_cap=4</td></tr>
-        <tr><td>esp32s3</td><td>Embedded Flash 8MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32s3</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=1 (XMC)</td></tr>
-        <tr><td>esp32s3</td><td>Flash vendor GD</td><td>flash_cap!=0; flash_vendor=2 (GD)</td></tr>
-        <tr><td>esp32s3</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=3 (FM)</td></tr>
-        <tr><td>esp32s3</td><td>Flash vendor TT</td><td>flash_cap!=0; flash_vendor=4 (TT)</td></tr>
-        <tr><td>esp32s3</td><td>Flash vendor BY</td><td>flash_cap!=0; flash_vendor=5 (BY)</td></tr>
-        <tr><td>esp32s3</td><td>Embedded Flash 4MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32c2</td><td>120MHz</td><td></td></tr>
-        <tr><td>esp32c2</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32c2</td><td>Single Core</td><td></td></tr>
-        <tr><td>esp32c2</td><td>Wi-Fi</td><td></td></tr>
-        <tr><td>esp32c2</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32c2</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=1 (XMC)</td></tr>
-        <tr><td>esp32c2</td><td>Flash vendor GD</td><td>flash_cap!=0; flash_vendor=2 (GD)</td></tr>
-        <tr><td>esp32c2</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=3 (FM)</td></tr>
-        <tr><td>esp32c2</td><td>Flash vendor TT</td><td>flash_cap!=0; flash_vendor=4 (TT)</td></tr>
-        <tr><td>esp32c2</td><td>Flash vendor ZBIT</td><td>flash_cap!=0; flash_vendor=5 (ZBIT)</td></tr>
-        <tr><td>esp32c2</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32c2</td><td>Embedded Flash 1MB</td><td>flash_cap=3</td></tr>
-        <tr><td>esp32c3</td><td>160MHz</td><td></td></tr>
-        <tr><td>esp32c3</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32c3</td><td>Single Core</td><td></td></tr>
-        <tr><td>esp32c3</td><td>Wi-Fi</td><td></td></tr>
-        <tr><td>esp32c3</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32c3</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=1 (XMC)</td></tr>
-        <tr><td>esp32c3</td><td>Flash vendor GD</td><td>flash_cap!=0; flash_vendor=2 (GD)</td></tr>
-        <tr><td>esp32c3</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=3 (FM)</td></tr>
-        <tr><td>esp32c3</td><td>Flash vendor TT</td><td>flash_cap!=0; flash_vendor=4 (TT)</td></tr>
-        <tr><td>esp32c3</td><td>Flash vendor ZBIT</td><td>flash_cap!=0; flash_vendor=5 (ZBIT)</td></tr>
-        <tr><td>esp32c3</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32c3</td><td>Embedded Flash 1MB</td><td>flash_cap=3</td></tr>
-        <tr><td>esp32c3</td><td>Embedded Flash 8MB</td><td>flash_cap=4</td></tr>
-        <tr><td>esp32c5</td><td>240MHz</td><td></td></tr>
-        <tr><td>esp32c5</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32c5</td><td>IEEE802.15.4</td><td></td></tr>
-        <tr><td>esp32c5</td><td>No Embedded Flash</td><td>flash_cap=0</td></tr>
-        <tr><td>esp32c5</td><td>No Embedded PSRAM</td><td>psram_cap=0</td></tr>
-        <tr><td>esp32c5</td><td>Single Core + LP Core</td><td></td></tr>
-        <tr><td>esp32c5</td><td>Wi-Fi 6 (dual-band)</td><td></td></tr>
-        <tr><td>esp32c5</td><td>Embedded PSRAM 4MB</td><td>psram_cap=1</td></tr>
-        <tr><td>esp32c5</td><td>PSRAM vendor AP_3v3</td><td>psram_cap=1,2; psram_vendor=1 (AP_3v3)</td></tr>
-        <tr><td>esp32c5</td><td>Embedded PSRAM 8MB</td><td>psram_cap=2</td></tr>
-        <tr><td>esp32c5</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32c5</td><td>Flash vendor XMC</td><td>flash_cap=1; flash_vendor=1 (XMC)</td></tr>
-        <tr><td>esp32c6</td><td>160MHz</td><td></td></tr>
-        <tr><td>esp32c6</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32c6</td><td>IEEE802.15.4</td><td></td></tr>
-        <tr><td>esp32c6</td><td>Single Core + LP Core</td><td></td></tr>
-        <tr><td>esp32c6</td><td>Wi-Fi 6</td><td></td></tr>
-        <tr><td>esp32c6</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32c6</td><td>Embedded Flash 8MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32c61</td><td>160MHz</td><td></td></tr>
-        <tr><td>esp32c61</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32c61</td><td>No Embedded Flash</td><td>flash_cap=0</td></tr>
-        <tr><td>esp32c61</td><td>No Embedded PSRAM</td><td>psram_cap=0</td></tr>
-        <tr><td>esp32c61</td><td>Single Core</td><td></td></tr>
-        <tr><td>esp32c61</td><td>Wi-Fi 6</td><td></td></tr>
-        <tr><td>esp32c61</td><td>Embedded PSRAM 2MB</td><td>psram_cap=1</td></tr>
-        <tr><td>esp32c61</td><td>Embedded PSRAM 8MB</td><td>psram_cap=2</td></tr>
-        <tr><td>esp32c61</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32c61</td><td>Embedded Flash 8MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32h2</td><td>96MHz</td><td></td></tr>
-        <tr><td>esp32h2</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32h2</td><td>IEEE802.15.4</td><td></td></tr>
-        <tr><td>esp32h2</td><td>No Embedded Flash</td><td>flash_cap=0</td></tr>
-        <tr><td>esp32h2</td><td>Single Core</td><td></td></tr>
-        <tr><td>esp32h2</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32h2</td><td>Flash vendor XMC</td><td>flash_cap=1,2,3; flash_vendor=1 (XMC)</td></tr>
-        <tr><td>esp32h2</td><td>Flash vendor GD</td><td>flash_cap=1,2,3; flash_vendor=2 (GD)</td></tr>
-        <tr><td>esp32h2</td><td>Flash vendor FM</td><td>flash_cap=1,2,3; flash_vendor=3 (FM)</td></tr>
-        <tr><td>esp32h2</td><td>Flash vendor TT</td><td>flash_cap=1,2,3; flash_vendor=4 (TT)</td></tr>
-        <tr><td>esp32h2</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32h2</td><td>Embedded Flash 1MB</td><td>flash_cap=3</td></tr>
-        <tr><td>esp32h21</td><td>96MHz</td><td></td></tr>
-        <tr><td>esp32h21</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32h21</td><td>IEEE802.15.4</td><td></td></tr>
-        <tr><td>esp32h21</td><td>Single Core</td><td></td></tr>
-        <tr><td>esp32h21</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32h21</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=1 (FM)</td></tr>
-        <tr><td>esp32h21</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=2 (XMC)</td></tr>
-        <tr><td>esp32h21</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td></tr>
-        <tr><td>esp32h4</td><td>96MHz</td><td></td></tr>
-        <tr><td>esp32h4</td><td>BT 5 (LE)</td><td></td></tr>
-        <tr><td>esp32h4</td><td>Dual Core</td><td></td></tr>
-        <tr><td>esp32h4</td><td>IEEE802.15.4</td><td></td></tr>
-        <tr><td>esp32h4</td><td>No Embedded Flash</td><td>flash_cap=0</td></tr>
-        <tr><td>esp32h4</td><td>No Embedded PSRAM</td><td>psram_cap=0</td></tr>
-        <tr><td>esp32h4</td><td>Embedded PSRAM 8MB</td><td>psram_cap=1</td></tr>
-        <tr><td>esp32h4</td><td>PSRAM vendor AP</td><td>psram_cap=1,2; psram_vendor=1 (AP)</td></tr>
-        <tr><td>esp32h4</td><td>Embedded PSRAM 2MB</td><td>psram_cap=2</td></tr>
-        <tr><td>esp32h4</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td></tr>
-        <tr><td>esp32h4</td><td>Flash vendor FM</td><td>flash_cap=1; flash_vendor=1 (FM)</td></tr>
-        <tr><td>esp32h4</td><td>Flash vendor XMC</td><td>flash_cap=1; flash_vendor=2 (XMC)</td></tr>
-        <tr><td>esp32h4</td><td>Flash vendor PY</td><td>flash_cap=1; flash_vendor=3 (PY)</td></tr>
-        <tr><td>esp32p4</td><td>400MHz</td><td></td></tr>
-        <tr><td>esp32p4</td><td>Dual Core + LP Core</td><td></td></tr>
-        <tr><td>esp32s31</td><td>300MHz</td><td></td></tr>
-        <tr><td>esp32s31</td><td>BT 5.4 (LE)</td><td></td></tr>
-        <tr><td>esp32s31</td><td>Dual Core + LP Core</td><td></td></tr>
-        <tr><td>esp32s31</td><td>IEEE802.15.4</td><td></td></tr>
-        <tr><td>esp32s31</td><td>No Embedded PSRAM</td><td>psram_cap=0</td></tr>
-        <tr><td>esp32s31</td><td>Wi-Fi 6</td><td></td></tr>
-        <tr><td>esp32s31</td><td>Embedded PSRAM 16MB</td><td>psram_cap=1</td></tr>
-        <tr><td>esp32s31</td><td>PSRAM vendor UniIC</td><td>psram_cap=1,2; psram_vendor=1 (UniIC)</td></tr>
-        <tr><td>esp32s31</td><td>PSRAM vendor AP</td><td>psram_cap=1,2; psram_vendor=2 (AP)</td></tr>
-        <tr><td>esp32s31</td><td>Embedded PSRAM 32MB</td><td>psram_cap=2</td></tr>
+        <tr><td>esp32</td><td>BT</td><td>disable_bt=0</td><td></td></tr>
+        <tr><td>esp32</td><td>Coding Scheme None</td><td>coding_scheme=0</td><td></td></tr>
+        <tr><td>esp32</td><td>Dual Core + LP Core</td><td>disable_app_cpu=0</td><td></td></tr>
+        <tr><td>esp32</td><td>Wi-Fi</td><td></td><td></td></tr>
+        <tr><td>esp32</td><td>Coding Scheme 3/4</td><td>coding_scheme=1</td><td></td></tr>
+        <tr><td>esp32</td><td>Coding Scheme Repeat (UNSUPPORTED)</td><td>coding_scheme=2</td><td></td></tr>
+        <tr><td>esp32</td><td>Coding Scheme None (may contain encoding data)</td><td>coding_scheme=3</td><td></td></tr>
+        <tr><td>esp32</td><td>Vref calibration in eFuse</td><td>adc_vref!=0</td><td></td></tr>
+        <tr><td>esp32</td><td>BLK3 partially reserved</td><td>blk3_part_reserve=1</td><td></td></tr>
+        <tr><td>esp32</td><td>240MHz</td><td>chip_cpu_freq_rated=1; chip_cpu_freq_low=0</td><td></td></tr>
+        <tr><td>esp32</td><td>160MHz</td><td>chip_cpu_freq_rated=1; chip_cpu_freq_low=1</td><td></td></tr>
+        <tr><td>esp32</td><td>Single Core + LP Core</td><td>disable_app_cpu=1</td><td></td></tr>
+        <tr><td>esp32</td><td>Embedded Flash</td><td>pkg_version=2,4,5,6</td><td></td></tr>
+        <tr><td>esp32</td><td>Embedded PSRAM</td><td>pkg_version=6</td><td>Unknown (capacity not reported by esptool)</td></tr>
+        <tr><td>esp32s2</td><td>240MHz</td><td></td><td></td></tr>
+        <tr><td>esp32s2</td><td>No Embedded Flash</td><td>flash_cap=0</td><td></td></tr>
+        <tr><td>esp32s2</td><td>No Embedded PSRAM</td><td>psram_cap=0</td><td></td></tr>
+        <tr><td>esp32s2</td><td>No calibration in BLK2 of efuse</td><td>block2_version=0</td><td></td></tr>
+        <tr><td>esp32s2</td><td>Single Core</td><td></td><td></td></tr>
+        <tr><td>esp32s2</td><td>Wi-Fi</td><td></td><td></td></tr>
+        <tr><td>esp32s2</td><td>ADC and temperature sensor calibration in BLK2 of eFuse V1</td><td>block2_version=1</td><td></td></tr>
+        <tr><td>esp32s2</td><td>ADC and temperature sensor calibration in BLK2 of eFuse V2</td><td>block2_version=2</td><td></td></tr>
+        <tr><td>esp32s2</td><td>Embedded PSRAM 2MB</td><td>psram_cap=1</td><td>Quad</td></tr>
+        <tr><td>esp32s2</td><td>Embedded PSRAM 4MB</td><td>psram_cap=2</td><td>Unknown</td></tr>
+        <tr><td>esp32s2</td><td>Embedded Flash 2MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32s2</td><td>Embedded Flash 4MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32s3</td><td>240MHz</td><td></td><td></td></tr>
+        <tr><td>esp32s3</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32s3</td><td>Dual Core + LP Core</td><td></td><td></td></tr>
+        <tr><td>esp32s3</td><td>Wi-Fi</td><td></td><td></td></tr>
+        <tr><td>esp32s3</td><td>Embedded PSRAM 8MB</td><td>psram_cap=1</td><td>Octal</td></tr>
+        <tr><td>esp32s3</td><td>PSRAM vendor AP_3v3</td><td>psram_cap!=0; psram_vendor=1 (AP_3v3)</td><td></td></tr>
+        <tr><td>esp32s3</td><td>PSRAM vendor AP_1v8</td><td>psram_cap!=0; psram_vendor=2 (AP_1v8)</td><td></td></tr>
+        <tr><td>esp32s3</td><td>Embedded PSRAM 2MB</td><td>psram_cap=2</td><td>Quad</td></tr>
+        <tr><td>esp32s3</td><td>Embedded PSRAM 16MB</td><td>psram_cap=3</td><td>Octal</td></tr>
+        <tr><td>esp32s3</td><td>Embedded PSRAM 4MB</td><td>psram_cap=4</td><td>Unknown</td></tr>
+        <tr><td>esp32s3</td><td>Embedded Flash 8MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32s3</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=1 (XMC)</td><td></td></tr>
+        <tr><td>esp32s3</td><td>Flash vendor GD</td><td>flash_cap!=0; flash_vendor=2 (GD)</td><td></td></tr>
+        <tr><td>esp32s3</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=3 (FM)</td><td></td></tr>
+        <tr><td>esp32s3</td><td>Flash vendor TT</td><td>flash_cap!=0; flash_vendor=4 (TT)</td><td></td></tr>
+        <tr><td>esp32s3</td><td>Flash vendor BY</td><td>flash_cap!=0; flash_vendor=5 (BY)</td><td></td></tr>
+        <tr><td>esp32s3</td><td>Embedded Flash 4MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32c2</td><td>120MHz</td><td></td><td></td></tr>
+        <tr><td>esp32c2</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32c2</td><td>Single Core</td><td></td><td></td></tr>
+        <tr><td>esp32c2</td><td>Wi-Fi</td><td></td><td></td></tr>
+        <tr><td>esp32c2</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32c2</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=1 (XMC)</td><td></td></tr>
+        <tr><td>esp32c2</td><td>Flash vendor GD</td><td>flash_cap!=0; flash_vendor=2 (GD)</td><td></td></tr>
+        <tr><td>esp32c2</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=3 (FM)</td><td></td></tr>
+        <tr><td>esp32c2</td><td>Flash vendor TT</td><td>flash_cap!=0; flash_vendor=4 (TT)</td><td></td></tr>
+        <tr><td>esp32c2</td><td>Flash vendor ZBIT</td><td>flash_cap!=0; flash_vendor=5 (ZBIT)</td><td></td></tr>
+        <tr><td>esp32c2</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32c2</td><td>Embedded Flash 1MB</td><td>flash_cap=3</td><td></td></tr>
+        <tr><td>esp32c3</td><td>160MHz</td><td></td><td></td></tr>
+        <tr><td>esp32c3</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32c3</td><td>Single Core</td><td></td><td></td></tr>
+        <tr><td>esp32c3</td><td>Wi-Fi</td><td></td><td></td></tr>
+        <tr><td>esp32c3</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=1 (XMC)</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Flash vendor GD</td><td>flash_cap!=0; flash_vendor=2 (GD)</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=3 (FM)</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Flash vendor TT</td><td>flash_cap!=0; flash_vendor=4 (TT)</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Flash vendor ZBIT</td><td>flash_cap!=0; flash_vendor=5 (ZBIT)</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Embedded Flash 1MB</td><td>flash_cap=3</td><td></td></tr>
+        <tr><td>esp32c3</td><td>Embedded Flash 8MB</td><td>flash_cap=4</td><td></td></tr>
+        <tr><td>esp32c5</td><td>240MHz</td><td></td><td></td></tr>
+        <tr><td>esp32c5</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32c5</td><td>IEEE802.15.4</td><td></td><td></td></tr>
+        <tr><td>esp32c5</td><td>No Embedded Flash</td><td>flash_cap=0</td><td></td></tr>
+        <tr><td>esp32c5</td><td>No Embedded PSRAM</td><td>psram_cap=0</td><td></td></tr>
+        <tr><td>esp32c5</td><td>Single Core + LP Core</td><td></td><td></td></tr>
+        <tr><td>esp32c5</td><td>Wi-Fi 6 (dual-band)</td><td></td><td></td></tr>
+        <tr><td>esp32c5</td><td>Embedded PSRAM 4MB</td><td>psram_cap=1</td><td>Unknown</td></tr>
+        <tr><td>esp32c5</td><td>PSRAM vendor AP_3v3</td><td>psram_cap=1,2; psram_vendor=1 (AP_3v3)</td><td></td></tr>
+        <tr><td>esp32c5</td><td>Embedded PSRAM 8MB</td><td>psram_cap=2</td><td>Quad</td></tr>
+        <tr><td>esp32c5</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32c5</td><td>Flash vendor XMC</td><td>flash_cap=1; flash_vendor=1 (XMC)</td><td></td></tr>
+        <tr><td>esp32c6</td><td>160MHz</td><td></td><td></td></tr>
+        <tr><td>esp32c6</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32c6</td><td>IEEE802.15.4</td><td></td><td></td></tr>
+        <tr><td>esp32c6</td><td>Single Core + LP Core</td><td></td><td></td></tr>
+        <tr><td>esp32c6</td><td>Wi-Fi 6</td><td></td><td></td></tr>
+        <tr><td>esp32c6</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32c6</td><td>Embedded Flash 8MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32c61</td><td>160MHz</td><td></td><td></td></tr>
+        <tr><td>esp32c61</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32c61</td><td>No Embedded Flash</td><td>flash_cap=0</td><td></td></tr>
+        <tr><td>esp32c61</td><td>No Embedded PSRAM</td><td>psram_cap=0</td><td></td></tr>
+        <tr><td>esp32c61</td><td>Single Core</td><td></td><td></td></tr>
+        <tr><td>esp32c61</td><td>Wi-Fi 6</td><td></td><td></td></tr>
+        <tr><td>esp32c61</td><td>Embedded PSRAM 2MB</td><td>psram_cap=1</td><td>Quad</td></tr>
+        <tr><td>esp32c61</td><td>Embedded PSRAM 8MB</td><td>psram_cap=2</td><td>Quad</td></tr>
+        <tr><td>esp32c61</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32c61</td><td>Embedded Flash 8MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32h2</td><td>96MHz</td><td></td><td></td></tr>
+        <tr><td>esp32h2</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32h2</td><td>IEEE802.15.4</td><td></td><td></td></tr>
+        <tr><td>esp32h2</td><td>No Embedded Flash</td><td>flash_cap=0</td><td></td></tr>
+        <tr><td>esp32h2</td><td>Single Core</td><td></td><td></td></tr>
+        <tr><td>esp32h2</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32h2</td><td>Flash vendor XMC</td><td>flash_cap=1,2,3; flash_vendor=1 (XMC)</td><td></td></tr>
+        <tr><td>esp32h2</td><td>Flash vendor GD</td><td>flash_cap=1,2,3; flash_vendor=2 (GD)</td><td></td></tr>
+        <tr><td>esp32h2</td><td>Flash vendor FM</td><td>flash_cap=1,2,3; flash_vendor=3 (FM)</td><td></td></tr>
+        <tr><td>esp32h2</td><td>Flash vendor TT</td><td>flash_cap=1,2,3; flash_vendor=4 (TT)</td><td></td></tr>
+        <tr><td>esp32h2</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32h2</td><td>Embedded Flash 1MB</td><td>flash_cap=3</td><td></td></tr>
+        <tr><td>esp32h21</td><td>96MHz</td><td></td><td></td></tr>
+        <tr><td>esp32h21</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32h21</td><td>IEEE802.15.4</td><td></td><td></td></tr>
+        <tr><td>esp32h21</td><td>Single Core</td><td></td><td></td></tr>
+        <tr><td>esp32h21</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32h21</td><td>Flash vendor FM</td><td>flash_cap!=0; flash_vendor=1 (FM)</td><td></td></tr>
+        <tr><td>esp32h21</td><td>Flash vendor XMC</td><td>flash_cap!=0; flash_vendor=2 (XMC)</td><td></td></tr>
+        <tr><td>esp32h21</td><td>Embedded Flash 2MB</td><td>flash_cap=2</td><td></td></tr>
+        <tr><td>esp32h4</td><td>96MHz</td><td></td><td></td></tr>
+        <tr><td>esp32h4</td><td>BT 5 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32h4</td><td>Dual Core</td><td></td><td></td></tr>
+        <tr><td>esp32h4</td><td>IEEE802.15.4</td><td></td><td></td></tr>
+        <tr><td>esp32h4</td><td>No Embedded Flash</td><td>flash_cap=0</td><td></td></tr>
+        <tr><td>esp32h4</td><td>No Embedded PSRAM</td><td>psram_cap=0</td><td></td></tr>
+        <tr><td>esp32h4</td><td>Embedded PSRAM 8MB</td><td>psram_cap=1</td><td>Unknown</td></tr>
+        <tr><td>esp32h4</td><td>PSRAM vendor AP</td><td>psram_cap=1,2; psram_vendor=1 (AP)</td><td></td></tr>
+        <tr><td>esp32h4</td><td>Embedded PSRAM 2MB</td><td>psram_cap=2</td><td>Unknown</td></tr>
+        <tr><td>esp32h4</td><td>Embedded Flash 4MB</td><td>flash_cap=1</td><td></td></tr>
+        <tr><td>esp32h4</td><td>Flash vendor FM</td><td>flash_cap=1; flash_vendor=1 (FM)</td><td></td></tr>
+        <tr><td>esp32h4</td><td>Flash vendor XMC</td><td>flash_cap=1; flash_vendor=2 (XMC)</td><td></td></tr>
+        <tr><td>esp32h4</td><td>Flash vendor PY</td><td>flash_cap=1; flash_vendor=3 (PY)</td><td></td></tr>
+        <tr><td>esp32p4</td><td>400MHz</td><td></td><td></td></tr>
+        <tr><td>esp32p4</td><td>Dual Core + LP Core</td><td></td><td></td></tr>
+        <tr><td>esp32s31</td><td>300MHz</td><td></td><td></td></tr>
+        <tr><td>esp32s31</td><td>BT 5.4 (LE)</td><td></td><td></td></tr>
+        <tr><td>esp32s31</td><td>Dual Core + LP Core</td><td></td><td></td></tr>
+        <tr><td>esp32s31</td><td>IEEE802.15.4</td><td></td><td></td></tr>
+        <tr><td>esp32s31</td><td>No Embedded PSRAM</td><td>psram_cap=0</td><td></td></tr>
+        <tr><td>esp32s31</td><td>Wi-Fi 6</td><td></td><td></td></tr>
+        <tr><td>esp32s31</td><td>Embedded PSRAM 16MB</td><td>psram_cap=1</td><td>Octal</td></tr>
+        <tr><td>esp32s31</td><td>PSRAM vendor UniIC</td><td>psram_cap=1,2; psram_vendor=1 (UniIC)</td><td></td></tr>
+        <tr><td>esp32s31</td><td>PSRAM vendor AP</td><td>psram_cap=1,2; psram_vendor=2 (AP)</td><td></td></tr>
+        <tr><td>esp32s31</td><td>Embedded PSRAM 32MB</td><td>psram_cap=2</td><td>Octal</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="psram-interfaces">In-package PSRAM interfaces (datasheet references)</h2>
+    <p>Manually verified on 2026-11-22. Unknown entries require further documentation; capacities are nominal, before any ECC reservation.</p>
+    <table class="tablesorter">
+      <thead><tr>
+        <th class="filter-select filter-exact">chip</th><th>PSRAM capacity (MB)</th><th class="filter-select">interface</th><th>source</th><th>note</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>esp32</td><td>2</td><td>Quad</td><td><a href="https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf">ESP32-WROOM-32E/32UE Datasheet v2.1 Tables 1/2</a></td><td>2 MB in-package PSRAM; esptool reports presence without capacity</td></tr>
+        <tr><td>esp32s2</td><td>2</td><td>Quad</td><td><a href="https://documentation.espressif.com/esp32-s2_datasheet_en.pdf">ESP32-S2 Datasheet v1.9 Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32s2</td><td>4</td><td>Unknown</td><td><a href="https://documentation.espressif.com/esp32-s2_datasheet_en.pdf">ESP32-S2 Datasheet v1.9 Table 1-1</a></td><td>esptool capacity code exists; no matching in-package variant in this datasheet</td></tr>
+        <tr><td>esp32s3</td><td>2</td><td>Quad</td><td><a href="https://documentation.espressif.com/esp32-s3_datasheet_en.pdf">ESP32-S3 Datasheet v2.2 Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32s3</td><td>4</td><td>Unknown</td><td><a href="https://documentation.espressif.com/esp32-s3_datasheet_en.pdf">ESP32-S3 Datasheet v2.2 Table 1-1</a></td><td>esptool capacity code exists; no matching in-package variant in this datasheet</td></tr>
+        <tr><td>esp32s3</td><td>8</td><td>Octal</td><td><a href="https://documentation.espressif.com/esp32-s3_datasheet_en.pdf">ESP32-S3 Datasheet v2.2 Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32s3</td><td>16</td><td>Octal</td><td><a href="https://documentation.espressif.com/esp32-s3_datasheet_en.pdf">ESP32-S3 Datasheet v2.2 Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32c5</td><td>2</td><td>Quad</td><td><a href="https://documentation.espressif.com/esp32-c5_datasheet_en.pdf">ESP32-C5 Datasheet v1.5 Table 1-1</a></td><td>Datasheet capacity; esptool currently reports psram_cap=1 as 4MB instead</td></tr>
+        <tr><td>esp32c5</td><td>4</td><td>Unknown</td><td><a href="https://documentation.espressif.com/esp32-c5_datasheet_en.pdf">ESP32-C5 Datasheet v1.5 Table 1-1</a></td><td>esptool reports psram_cap=1 as 4MB; datasheet lists 2MB and 8MB variants</td></tr>
+        <tr><td>esp32c5</td><td>8</td><td>Quad</td><td><a href="https://documentation.espressif.com/esp32-c5_datasheet_en.pdf">ESP32-C5 Datasheet v1.5 Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32c61</td><td>2</td><td>Quad</td><td><a href="https://documentation.espressif.com/esp32-c61_datasheet_en.pdf">ESP32-C61 Datasheet v1.1 Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32c61</td><td>8</td><td>Quad</td><td><a href="https://documentation.espressif.com/esp32-c61_datasheet_en.pdf">ESP32-C61 Datasheet v1.1 Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32h4</td><td>2</td><td>Unknown</td><td>esptool capacity only</td><td>Public datasheet not verified; do not infer interface from capacity</td></tr>
+        <tr><td>esp32h4</td><td>8</td><td>Unknown</td><td>esptool capacity only</td><td>Public datasheet not verified; do not infer interface from capacity</td></tr>
+        <tr><td>esp32p4</td><td>16</td><td>Octal / Hex</td><td><a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">ESP32-P4 Datasheet v0.7 (pre-release) Table 1-1</a></td><td>ESP32-P4NRW16X/NRW32X revision v3.x: OPI has 8-bit data; HPI has 16-bit data (Table 1-1 note 4)</td></tr>
+        <tr><td>esp32p4</td><td>32</td><td>Octal / Hex</td><td><a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">ESP32-P4 Datasheet v0.7 (pre-release) Table 1-1</a></td><td>ESP32-P4NRW16X/NRW32X revision v3.x: OPI has 8-bit data; HPI has 16-bit data (Table 1-1 note 4)</td></tr>
+        <tr><td>esp32s31</td><td>8</td><td>Octal</td><td><a href="https://documentation.espressif.com/esp32-s31_datasheet_en.pdf">ESP32-S31 Datasheet v0.6 (pre-release) Table 1-1</a></td><td>Datasheet variant NRV8; not currently decoded by esptool</td></tr>
+        <tr><td>esp32s31</td><td>16</td><td>Octal</td><td><a href="https://documentation.espressif.com/esp32-s31_datasheet_en.pdf">ESP32-S31 Datasheet v0.6 (pre-release) Table 1-1</a></td><td></td></tr>
+        <tr><td>esp32s31</td><td>32</td><td>Octal</td><td><a href="https://documentation.espressif.com/esp32-s31_datasheet_en.pdf">ESP32-S31 Datasheet v0.6 (pre-release) Table 1-1</a></td><td></td></tr>
       </tbody>
     </table>
 
