@@ -1,7 +1,7 @@
 config	esp32	esp32s2	esp32s3	esp32c2	esp32c3	esp32c5	esp32c6	esp32c61	esp32h2	esp32h21	esp32h4	esp32p4	esp32s31	linux	
 SOC_CAPS_ECO_VER_MAX	301								102						
 SOC_ADC_SUPPORTED	y	y	y	y	y	y	y	y	y	y	y	y	y		
-SOC_DAC_SUPPORTED	y	y													
+SOC_DAC_SUPPORTED	y	y											y		
 SOC_UART_SUPPORTED	y	y	y	y	y	y	y	y	y	y	y	y	y		
 SOC_MCPWM_SUPPORTED	y		y			y	y		y	y	y	y	y		
 SOC_GPTIMER_SUPPORTED	y	y	y	y	y	y	y	y	y	y	y	y	y		
@@ -349,6 +349,7 @@ SOC_AES_SUPPORT_PSEUDO_ROUND_FUNCTION						y			y	y	y	y	y
 SOC_ADC_CALIB_CHAN_COMPENS_SUPPORTED						y	y	y	y			y			
 SOC_ADC_TEMPERATURE_SHARE_INTR						y	y	y	y	y	y				
 SOC_CACHE_WRITEBACK_SUPPORTED		y	y			y		y			y	y	y		
+SOC_CACHE_WRITEBACK_INVALIDATE_SUPPORTED						y		y			y	y	y		
 SOC_CACHE_CNT_SUPPORTED						y	y	y	y	y	y	y	y		
 SOC_CACHE_CNT_UNITS_NUM						2	2	2	2	2	4	6	4		
 SOC_CPU_SUPPORT_WFE						y		y					y		
@@ -417,7 +418,7 @@ SOC_ECDSA_USES_MPI						y			y			y
 SOC_ECDSA_SUPPORT_HW_DETERMINISTIC_LOOP						y			y	y	y	y	y		
 SOC_ECDSA_SUPPORT_CURVE_P384						y					y	y	y		
 SOC_ECDSA_SUPPORT_CURVE_SPECIFIC_KEY_PURPOSES						y					y	y	y		
-SOC_SPI_SUPPORT_SLEEP_RETENTION						y	y	y	y		y	y	y		
+SOC_SPI_SUPPORT_SLEEP_RETENTION						y	y	y	y	y	y	y	y		
 SOC_SPIRAM_XIP_SUPPORTED		y	y			y		y			y	y	y		
 SOC_PSRAM_DMA_CAPABLE		y	y			y		y			y	y	y		
 SOC_SPI_MEM_SUPPORT_CACHE_32BIT_ADDR_MAP			y			y		y			y	y	y		
@@ -534,6 +535,7 @@ SOC_CLK_RC32K_SUPPORTED							y		y			y	y
 SOC_TEMPERATURE_SENSOR_SUPPORT_ETM							y		y	y		y	y		
 SOC_BLE_USE_WIFI_PWR_CLK_WORKAROUND							y								
 SOC_CAPS_NO_RESET_BY_ANA_BOD							y								
+SOC_PM_MODEM_IMMEDIATE_RF_ON_WORKAROUND								y							
 SOC_IEEE802154_BLE_ONLY									y	y	y				
 SOC_VBAT_SUPPORTED									y			y			
 SOC_XTAL_SUPPORT_32M									y	y	y				
